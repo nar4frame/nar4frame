@@ -103,5 +103,11 @@
       "location": "Rawa Pening, Central Java, Indonesia"
     }
   ],
-  "travel": []
+  "travel": [
+    {
+      "title": "A Moment of Stillness",
+      "image": "images/1796216961804-a-moment-of-stillness.webp",
+      "location": "Lake Kawaguchi, Japan"
+    }
+  ]
 }
