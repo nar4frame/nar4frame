@@ -81,6 +81,12 @@
       "location": "Mt. Merbabu, Central Java, Indonesia"
     }
   ],
-  "nature": [],
+  "nature": [
+    {
+      "title": "Whispers of Spring",
+      "image": "images/1796216550040-whispers-of-spring.webp",
+      "location": "Arakurayama Sengen Park, Japan"
+    }
+  ],
   "travel": []
 }
