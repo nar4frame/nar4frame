@@ -1,5 +1,11 @@
 {
-  "landscape": [],
+  "landscape": [
+    {
+      "title": "Serenity Beyond the Shore",
+      "image": "images/1796211777046-serenity-beyond-the-shore.webp",
+      "location": ""
+    }
+  ],
   "nature": [],
   "travel": []
 }
