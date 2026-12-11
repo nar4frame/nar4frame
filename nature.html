@@ -326,5 +326,27 @@ document.addEventListener("keydown", function(event) {
 loadNaturePhotos();
 </script>
 
+<script>
+// NAR4FRAME PHOTO PROTECTION
+
+document.addEventListener("contextmenu", function(event) {
+    if (event.target.closest(".gallery img, .modal img")) {
+        event.preventDefault();
+    }
+});
+
+document.addEventListener("dragstart", function(event) {
+    if (event.target.closest(".gallery img, .modal img")) {
+        event.preventDefault();
+    }
+});
+
+document.addEventListener("DOMContentLoaded", function() {
+    document.querySelectorAll(".gallery img, .modal img").forEach(img => {
+        img.draggable = false;
+    });
+});
+</script>  
+
 </body>
 </html>
