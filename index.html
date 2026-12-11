@@ -465,5 +465,27 @@ footer p {
 
 </footer>
 
+<script>
+// NAR4FRAME HOME PHOTO PROTECTION
+
+document.addEventListener("contextmenu", function(event) {
+    if (event.target.closest("img")) {
+        event.preventDefault();
+    }
+});
+
+document.addEventListener("dragstart", function(event) {
+    if (event.target.closest("img")) {
+        event.preventDefault();
+    }
+});
+
+document.addEventListener("DOMContentLoaded", function() {
+    document.querySelectorAll("img").forEach(img => {
+        img.draggable = false;
+    });
+});
+</script>    
+
 </body>
 </html>
