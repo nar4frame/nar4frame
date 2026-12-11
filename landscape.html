@@ -325,5 +325,29 @@ document.addEventListener("DOMContentLoaded", async function() {
 });
   </script>
 
+<script>
+  
+// NAR4FRAME PHOTO PROTECTION
+
+document.addEventListener("contextmenu", function(event) {
+    if (event.target.closest(".gallery img, .modal img")) {
+        event.preventDefault();
+    }
+});
+
+document.addEventListener("dragstart", function(event) {
+    if (event.target.closest(".gallery img, .modal img")) {
+        event.preventDefault();
+    }
+});
+
+// Proteksi foto yang dimuat secara dinamis
+document.addEventListener("DOMContentLoaded", function() {
+    document.querySelectorAll(".gallery img, .modal img").forEach(img => {
+        img.draggable = false;
+    });
+});
+</script>
+  
 </body>
 </html>
