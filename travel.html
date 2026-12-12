@@ -1,44 +1,377 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-\<html lang="en">
-\<head>
-\<meta charset="UTF-8">
-\<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Photography | nar4frame</title>
+<meta name="description" content="Travel photography, places, architecture and cultural stories by Ivan Setiawan.">
 
-\<title>Travel Photography | nar4frame\</title> \<meta name="description" content="Travel photography, places, architecture and cultural stories by Ivan Setiawan.">
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-\<style> \* {   box-sizing: border-box;   margin: 0;   padding: 0; }  body {   font-family: Arial, Helvetica, sans-serif;   background: #f7f6f2;   color: #222; }  a {   color: inherit;   text-decoration: none; }  header {   height: 78px;   padding: 0 5.5%;   display: flex;   justify-content: space-between;   align-items: center;   border-bottom: 1px solid #e5e3de; }  .logo {   font-size: 23px;   font-weight: 700; }  nav {   display: flex;   gap: 32px;   font-size: 14px; }  nav a\:hover {   opacity: 0.55; }  .page-intro {   padding: 85px 5.5% 45px; }  .eyebrow {   font-size: 11px;   letter-spacing: 4px;   color: #888;   margin-bottom: 18px; }  h1 {   font-size: 42px;   font-weight: 400;   margin-bottom: 16px; }  .intro-text {   font-size: 15px;   color: #777;   line-height: 1.8; }  .gallery {   padding: 20px 5.5% 110px;   display: grid;   grid-template-columns: repeat(3, 1fr);   gap: 42px 24px; }  .photo-card {   display: block;   cursor: pointer; }  .photo-thumb {   position: relative;   width: 100%;   aspect-ratio: 3 / 2;   overflow: hidden; }  .photo-card img {   width: 100%;   height: 100%;   object-fit: cover;   display: block;   transition: opacity 0.3s ease;    pointer-events: none;   -webkit-user-drag: none;   -webkit-touch-callout: none;   user-select: none;   -webkit-user-select: none; }  .photo-card\:hover img {   opacity: 0.82; }  .image-protection {   position: absolute;   inset: 0;   z-index: 5;   background: rgba(255, 255, 255, 0); }  .photo-title {   font-size: 17px;   font-weight: 400;   margin-top: 15px; }  footer {   border-top: 1px solid #e5e3de;   padding: 35px 5.5%;   display: flex;   justify-content: space-between;   align-items: center;   color: #777;   font-size: 13px; }  .instagram {   color: #222;   font-size: 16px; }  .modal {   display: none;   position: fixed;   inset: 0;   background: rgba(0, 0, 0, 0.94);   z-index: 10;   padding: 35px;   align-items: center;   justify-content: center; }  .modal.active {   display: flex; }  .modal-content {   max-width: 1000px;   width: 100%;   text-align: center;   color: white; }  .modal-content img {   max-width: 100%;   max-height: 72vh;   object-fit: contain; }  .modal-content h2 {   font-size: 22px;   font-weight: 400;   margin-top: 20px; }  .modal-content p {   color: #bbb;   font-size: 14px;   margin-top: 10px; }  .close {   position: absolute;   top: 25px;   right: 35px;   color: white;   font-size: 34px;   cursor: pointer; }  @media (max-width: 800px) {   .gallery {     grid-template-columns: repeat(2, 1fr);   }    nav {     gap: 15px;     font-size: 12px;   }    h1 {     font-size: 34px;   } }  @media (max-width: 550px) {   header {     height: auto;     padding: 22px 5%;     flex-direction: column;     gap: 20px;   }    nav {     flex-wrap: wrap;     justify-content: center;   }    .page-intro {     padding: 55px 5% 30px;   }    .gallery {     grid-template-columns: 1fr;     padding: 15px 5% 70px;     gap: 32px;   }    footer {     flex-direction: column;     gap: 18px;     text-align: center;   } } \</style>
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f7f6f2;
+  color: #222;
+}
 
-\</head>
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
-\<body>
+header {
+  height: 78px;
+  padding: 0 5.5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e5e3de;
+}
 
-\<header>
-&#x20; \<a href="index.html" class="logo">nar4frame\</a>
+.logo {
+  font-size: 23px;
+  font-weight: 700;
+}
 
-&#x20; \<nav>     \<a href="index.html">Home\</a>     \<a href="landscape.html">Landscape\</a>     \<a href="nature.html">Nature\</a>     \<a href="travel.html">Travel\</a>     \<a href="about.html">About\</a>   \</nav> \</header>
+nav {
+  display: flex;
+  gap: 32px;
+  font-size: 14px;
+}
 
-\<section class="page-intro">   \<p class="eyebrow">SELECTED COLLECTION\</p>   \<h1>Travel Photography\</h1>   \<p class="intro-text">     Places, architecture, culture and stories from around the world.   \</p> \</section>
+nav a:hover {
+  opacity: 0.55;
+}
 
-\<section class="gallery" id="photoGallery">   \<!-- Photos loaded automatically from data/photos.json --> \</section>
+.page-intro {
+  padding: 85px 5.5% 45px;
+}
 
-\<footer>
-&#x20; \<p>© 2026 Ivan Setiawan · nar4frame\</p>
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #888;
+  margin-bottom: 18px;
+}
 
-\<a class="instagram"
-&#x20; href="[https://www.instagram.com/nar4frame/](https://www.instagram.com/nar4frame/)"
-&#x20; target="\_blank"
-&#x20; rel="noopener noreferrer">
-Instagram @nar4frame
-\</a>
+h1 {
+  font-size: 42px;
+  font-weight: 400;
+  margin-bottom: 16px;
+}
 
-\</footer>
+.intro-text {
+  font-size: 15px;
+  color: #777;
+  line-height: 1.8;
+}
 
-\<div class="modal" id="photoModal" onclick="closePhoto()">
-&#x20; \<span class="close">\&times;\</span>
+.gallery {
+  padding: 20px 5.5% 110px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 42px 24px;
+}
 
-&#x20; \<div class="modal-content" onclick="event.stopPropagation()">     \<img id="modalImage" src="" alt="">     \<h2 id="modalTitle">\</h2>     \<p id="modalLocation">\</p>   \</div> \</div>
+.photo-card {
+  display: block;
+  cursor: pointer;
+}
 
-\<script> async function loadTravelPhotos() {   const gallery = document.getElementById("photoGallery");    try {     const response = await fetch("data/photos.json");      if (!response.ok) {       throw new Error("Unable to load photos.json");     }      const data = await response.json();     const photos = data.travel || [];      photos.forEach(photo => {       const card = document.createElement("a");       card.className = "photo-card";       card.href = "artwork.html?id=" +         encodeURIComponent(photo.id || photo.title || "travel");        const thumb = document.createElement("div");       thumb.className = "photo-thumb";        const img = document.createElement("img");       img.src = photo.image;       img.alt = photo.title || "Travel photography";       img.loading = "lazy";       img.draggable = false;        const protection = document.createElement("div");       protection.className = "image-protection";        const title = document.createElement("h2");       title.className = "photo-title";       title.textContent = photo.title || "";        thumb.appendChild(img);       thumb.appendChild(protection);        card.appendChild(thumb);       card.appendChild(title);        card.addEventListener("click", function(event) {         event.preventDefault();          openPhoto(           photo.title || "",           photo.image,           photo.location || ""         );       });        gallery.appendChild(card);     });    } catch (error) {     console.error("Unable to load Travel photos:", error);   } }  function openPhoto(title, image, location) {   document.getElementById("modalImage").src = image;   document.getElementById("modalTitle").textContent = title;   document.getElementById("modalLocation").textContent = location;    document.getElementById("photoModal").classList.add("active"); }  function closePhoto() {   document.getElementById("photoModal").classList.remove("active"); }  document.addEventListener("keydown", function(event) {   if (event.key === "Escape") {     closePhoto();   } });  document.addEventListener("contextmenu", function(event) {   if (event.target.closest(".gallery img, .modal img")) {     event.preventDefault();   } });  document.addEventListener("dragstart", function(event) {   if (event.target.closest(".gallery img, .modal img")) {     event.preventDefault();   } });  loadTravelPhotos(); \</script>
+.photo-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
 
-\</body> \</html>
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.3s ease;
+
+  pointer-events: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.photo-card:hover img {
+  opacity: 0.82;
+}
+
+.image-protection {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: rgba(255, 255, 255, 0);
+}
+
+.photo-title {
+  font-size: 17px;
+  font-weight: 400;
+  margin-top: 15px;
+}
+
+footer {
+  border-top: 1px solid #e5e3de;
+  padding: 35px 5.5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #777;
+  font-size: 13px;
+}
+
+.instagram {
+  color: #222;
+  font-size: 16px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.94);
+  z-index: 10;
+  padding: 35px;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  max-width: 1000px;
+  width: 100%;
+  text-align: center;
+  color: white;
+}
+
+.modal-content img {
+  max-width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+}
+
+.modal-content h2 {
+  font-size: 22px;
+  font-weight: 400;
+  margin-top: 20px;
+}
+
+.modal-content p {
+  color: #bbb;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.close {
+  position: absolute;
+  top: 25px;
+  right: 35px;
+  color: white;
+  font-size: 34px;
+  cursor: pointer;
+}
+
+@media (max-width: 800px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  nav {
+    gap: 15px;
+    font-size: 12px;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 550px) {
+  header {
+    height: auto;
+    padding: 22px 5%;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .page-intro {
+    padding: 55px 5% 30px;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+    padding: 15px 5% 70px;
+    gap: 32px;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 18px;
+    text-align: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">nar4frame</a>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="landscape.html">Landscape</a>
+    <a href="nature.html">Nature</a>
+    <a href="travel.html">Travel</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<section class="page-intro">
+  <p class="eyebrow">SELECTED COLLECTION</p>
+  <h1>Travel Photography</h1>
+  <p class="intro-text">
+    Places, architecture, culture and stories from around the world.
+  </p>
+</section>
+
+<section class="gallery" id="photoGallery">
+  <!-- Photos loaded automatically from data/photos.json -->
+</section>
+
+<footer>
+  <p>© 2026 Ivan Setiawan · nar4frame</p>
+
+  <a class="instagram"
+     href="https://www.instagram.com/nar4frame/"
+     target="_blank"
+     rel="noopener noreferrer">
+    Instagram @nar4frame
+  </a>
+</footer>
+
+<div class="modal" id="photoModal" onclick="closePhoto()">
+  <span class="close">&times;</span>
+
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <img id="modalImage" src="" alt="">
+    <h2 id="modalTitle"></h2>
+    <p id="modalLocation"></p>
+  </div>
+</div>
+
+<script>
+async function loadTravelPhotos() {
+  const gallery = document.getElementById("photoGallery");
+
+  try {
+    const response = await fetch("data/photos.json");
+
+    if (!response.ok) {
+      throw new Error("Unable to load photos.json");
+    }
+
+    const data = await response.json();
+    const photos = data.travel || [];
+
+    photos.forEach(photo => {
+      const card = document.createElement("a");
+      card.href = "artwork.html?id=" +
+        encodeURIComponent(photo.id || photo.title || "travel");
+      card.className = "photo-card";
+
+      const thumb = document.createElement("div");
+      thumb.className = "photo-thumb";
+
+      const img = document.createElement("img");
+      img.src = photo.image;
+      img.alt = photo.title;
+      img.loading = "lazy";
+      img.draggable = false;
+
+      const protection = document.createElement("div");
+      protection.className = "image-protection";
+
+      const title = document.createElement("h2");
+      title.className = "photo-title";
+      title.textContent = photo.title;
+
+      thumb.appendChild(img);
+      thumb.appendChild(protection);
+
+      card.appendChild(thumb);
+      card.appendChild(title);
+
+      card.addEventListener("click", function(event) {
+        event.preventDefault();
+
+        openPhoto(
+          photo.title,
+          photo.image,
+          photo.location || ""
+        );
+      });
+
+      gallery.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error("Unable to load Travel photos:", error);
+  }
+}
+
+function openPhoto(title, image, location) {
+  document.getElementById("modalImage").src = image;
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalLocation").textContent = location;
+
+  document.getElementById("photoModal").classList.add("active");
+}
+
+function closePhoto() {
+  document.getElementById("photoModal").classList.remove("active");
+}
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closePhoto();
+  }
+});
+
+document.addEventListener("contextmenu", function(event) {
+  if (event.target.closest(".gallery img, .modal img")) {
+    event.preventDefault();
+  }
+});
+
+document.addEventListener("dragstart", function(event) {
+  if (event.target.closest(".gallery img, .modal img")) {
+    event.preventDefault();
+  }
+});
+
+loadTravelPhotos();
+</script>
+
+</body>
+</html>
