@@ -80,7 +80,17 @@
     }
 
     .photo-card {
-      cursor: pointer;
+      position: relative;
+    }
+
+    .image-protection {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      z-index: 2;
+      background: transparent;
     }
 
     .photo-card img {
@@ -309,7 +319,11 @@ document.addEventListener("DOMContentLoaded", async function() {
       title.className = "photo-title";
       title.textContent = photo.title;
 
+      const protection = document.createElement("div");
+      protection.className = "image-protection";
+
       card.appendChild(image);
+      card.appendChild(protection);
       card.appendChild(title);
 
       gallery.appendChild(card);
