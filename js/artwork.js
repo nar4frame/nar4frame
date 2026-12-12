@@ -9,291 +9,299 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const currentArtwork = artworks.find(item => item.id === artworkId);
 
-    
     if (!currentArtwork) {
         console.warn("Artwork tidak ditemukan");
         return;
     }
 
     // ==================================================
-// SEO
-// ==================================================
+    // SEO
+    // ==================================================
 
-document.title = `${currentArtwork.title} | nar4frame`;
+    document.title = `${currentArtwork.title} | nar4frame`;
 
-const absoluteImage = new URL(
-    currentArtwork.image,
-    window.location.origin
-).href;
+    const absoluteImage = new URL(
+        currentArtwork.image,
+        window.location.origin
+    ).href;
 
-// Meta Description
-document.querySelector('meta[name="description"]')
-    ?.setAttribute("content", currentArtwork.story);
+    document.querySelector('meta[name="description"]')
+        ?.setAttribute("content", currentArtwork.story);
 
-// Canonical
-document.querySelector('link[rel="canonical"]')
-    ?.setAttribute("href", window.location.href);
+    document.querySelector('link[rel="canonical"]')
+        ?.setAttribute("href", window.location.href);
 
-// Open Graph
-document.querySelector('meta[property="og:title"]')
-    ?.setAttribute("content", currentArtwork.title);
+    document.querySelector('meta[property="og:title"]')
+        ?.setAttribute("content", currentArtwork.title);
 
-document.querySelector('meta[property="og:description"]')
-    ?.setAttribute("content", currentArtwork.story);
+    document.querySelector('meta[property="og:description"]')
+        ?.setAttribute("content", currentArtwork.story);
 
-document.querySelector('meta[property="og:image"]')
-    ?.setAttribute("content", absoluteImage);
+    document.querySelector('meta[property="og:image"]')
+        ?.setAttribute("content", absoluteImage);
 
-document.querySelector('meta[property="og:url"]')
-    ?.setAttribute("content", window.location.href);
+    document.querySelector('meta[property="og:url"]')
+        ?.setAttribute("content", window.location.href);
 
-// Twitter / X
-document.querySelector('meta[name="twitter:title"]')
-    ?.setAttribute("content", currentArtwork.title);
+    document.querySelector('meta[name="twitter:title"]')
+        ?.setAttribute("content", currentArtwork.title);
 
-document.querySelector('meta[name="twitter:description"]')
-    ?.setAttribute("content", currentArtwork.story);
+    document.querySelector('meta[name="twitter:description"]')
+        ?.setAttribute("content", currentArtwork.story);
 
-document.querySelector('meta[name="twitter:image"]')
-    ?.setAttribute("content", absoluteImage);
-
+    document.querySelector('meta[name="twitter:image"]')
+        ?.setAttribute("content", absoluteImage);
 
 
     // ==================================================
-// HERO
-// ==================================================
+    // HERO
+    // ==================================================
 
-document.getElementById("artwork-image").src = currentArtwork.image;
-document.getElementById("artwork-image").alt = currentArtwork.title;
+    const artworkImage = document.getElementById("artwork-image");
 
-document.getElementById("artwork-category").textContent =
-    currentArtwork.category.toUpperCase();
+    artworkImage.src = currentArtwork.image;
+    artworkImage.alt = currentArtwork.title;
+    artworkImage.draggable = false;
 
-document.getElementById("artwork-title").textContent =
-    currentArtwork.title;
+    artworkImage.style.pointerEvents = "none";
+    artworkImage.style.webkitUserDrag = "none";
+    artworkImage.style.webkitTouchCallout = "none";
+    artworkImage.style.userSelect = "none";
+    artworkImage.style.webkitUserSelect = "none";
 
-document.getElementById("artwork-location").textContent =
-    currentArtwork.location || "-";
+    // Pastikan image protection tersedia
+    const artworkContainer = artworkImage.parentElement;
 
-document.getElementById("artwork-published").textContent =
-    currentArtwork.published || "-";
+    if (!artworkContainer.querySelector(".image-protection")) {
+        const protection = document.createElement("div");
+        protection.className = "image-protection";
+        artworkContainer.appendChild(protection);
+    }
 
-document.getElementById("artwork-story").textContent =
-    currentArtwork.story || "";
+    document.getElementById("artwork-category").textContent =
+        currentArtwork.category.toUpperCase();
 
+    document.getElementById("artwork-title").textContent =
+        currentArtwork.title;
 
-    // =====================================
-// UNIQUE VIEW COUNTER
-// =====================================
+    document.getElementById("artwork-location").textContent =
+        currentArtwork.location || "-";
 
-const storageKey = `nar4_view_${artworkId}`;
+    document.getElementById("artwork-published").textContent =
+        currentArtwork.published || "-";
 
-console.log("Storage Key:", storageKey);
-console.log("Stored:", localStorage.getItem(storageKey));
-
-const updateViewDisplay = () => {
-
-    fetch(`https://nar4frame-analytics.nar4frame.workers.dev/view/${artworkId}`)
-
-        .then(response => response.json())
-
-        .then(data => {
-
-            const viewElement = document.getElementById("artwork-views");
-
-            if (!viewElement) return;
-
-            const label = data.views === 1 ? "View" : "Views";
-
-            viewElement.textContent = `${data.views} ${label}`;
-
-        })
-
-        .catch(error => {
-
-            console.error("View Counter Error:", error);
-
-        });
-
-};
-
-if (!localStorage.getItem(storageKey)) {
-
-    fetch(`https://nar4frame-analytics.nar4frame.workers.dev/view/${artworkId}`, {
-
-        method: "POST"
-
-    })
-
-    .then(() => {
-
-        localStorage.setItem(storageKey, "true");
-
-        updateViewDisplay();
-
-    })
-
-    .catch(error => {
-
-        console.error("View Counter Error:", error);
-
-    });
-
-} else {
-
-    updateViewDisplay();
-
-}
+    document.getElementById("artwork-story").textContent =
+        currentArtwork.story || "";
 
 
-// =====================================
-// LIKE COUNTER
-// =====================================
+    // ==================================================
+    // UNIQUE VIEW COUNTER
+    // ==================================================
 
-const likeStorageKey = `nar4_like_${artworkId}`;
+    const storageKey = `nar4_view_${artworkId}`;
 
-const updateLikeDisplay = () => {
+    const updateViewDisplay = () => {
 
-    fetch(`https://nar4frame-analytics.nar4frame.workers.dev/like/${artworkId}`)
+        fetch(`https://nar4frame-analytics.nar4frame.workers.dev/view/${artworkId}`)
 
-        .then(response => response.json())
+            .then(response => response.json())
 
-        .then(data => {
+            .then(data => {
 
-            const likeElement = document.getElementById("artwork-likes");
+                const viewElement = document.getElementById("artwork-views");
 
-            if (!likeElement) return;
+                if (!viewElement) return;
 
-            const label = data.likes === 1 ? "Like" : "Likes";
+                const label = data.views === 1 ? "View" : "Views";
 
-            likeElement.textContent = `${data.likes} ${label}`;
+                viewElement.textContent = `${data.views} ${label}`;
 
-        })
+            })
 
-        .catch(error => {
+            .catch(error => {
+                console.error("View Counter Error:", error);
+            });
 
-            console.error("Like Counter Error:", error);
+    };
 
-        });
+    if (!localStorage.getItem(storageKey)) {
 
-};
-
-const likeButton = document.getElementById("like-button");
-
-if (likeButton) {
-
-    updateLikeDisplay();
-
-    likeButton.addEventListener("click", () => {
-
-        if (localStorage.getItem(likeStorageKey)) return;
-
-        fetch(`https://nar4frame-analytics.nar4frame.workers.dev/like/${artworkId}`, {
-
+        fetch(`https://nar4frame-analytics.nar4frame.workers.dev/view/${artworkId}`, {
             method: "POST"
-
-        })
-
-        .then(response => {
-
-            if (!response.ok) {
-
-                throw new Error("Failed to save Like");
-
-            }
-
-            return response.json();
-
         })
 
         .then(() => {
 
-            localStorage.setItem(likeStorageKey, "true");
-
-            updateLikeDisplay();
+            localStorage.setItem(storageKey, "true");
+            updateViewDisplay();
 
         })
 
         .catch(error => {
-
-            console.error("Like Counter Error:", error);
-
+            console.error("View Counter Error:", error);
         });
 
-    });
+    } else {
 
-}
+        updateViewDisplay();
 
-
-// ==================================================
-// RELATED WORKS
-// ==================================================
-
-const relatedGallery = document.getElementById("related-gallery");
-
-if (relatedGallery) {
-
-    relatedGallery.innerHTML = "";
-
-    const relatedWorks = artworks.filter(item =>
-        item.category === currentArtwork.category &&
-        item.id !== currentArtwork.id
-    );
-
-    relatedWorks.slice(0, 3).forEach(item => {
-
-        relatedGallery.innerHTML += `
-            <a href="artwork.html?id=${item.id}" class="gallery-item">
-
-                <img src="${item.image}" alt="${item.title}">
-
-                <h3>${item.title}</h3>
-
-            </a>
-        `;
-
-    });
-
-}
+    }
 
 
     // ==================================================
-// PREVIOUS & NEXT
-// ==================================================
+    // LIKE COUNTER
+    // ==================================================
 
-const categoryArtworks = artworks.filter(item =>
-    item.category === currentArtwork.category
-);
+    const likeStorageKey = `nar4_like_${artworkId}`;
 
-const currentIndex = categoryArtworks.findIndex(item =>
-    item.id === currentArtwork.id
-);
+    const updateLikeDisplay = () => {
 
-const previousButton = document.getElementById("previous-artwork");
-const nextButton = document.getElementById("next-artwork");
+        fetch(`https://nar4frame-analytics.nar4frame.workers.dev/like/${artworkId}`)
 
-// Previous
-if (currentIndex > 0) {
+            .then(response => response.json())
 
-    previousButton.href =
-        `artwork.html?id=${categoryArtworks[currentIndex - 1].id}`;
+            .then(data => {
 
-} else {
+                const likeElement = document.getElementById("artwork-likes");
 
-    previousButton.remove();
+                if (!likeElement) return;
 
-}
+                const label = data.likes === 1 ? "Like" : "Likes";
 
-// Next
-if (currentIndex < categoryArtworks.length - 1) {
+                likeElement.textContent = `${data.likes} ${label}`;
 
-    nextButton.href =
-        `artwork.html?id=${categoryArtworks[currentIndex + 1].id}`;
+            })
 
-} else {
+            .catch(error => {
+                console.error("Like Counter Error:", error);
+            });
 
-    nextButton.remove();
+    };
 
-}
+    const likeButton = document.getElementById("like-button");
+
+    if (likeButton) {
+
+        updateLikeDisplay();
+
+        likeButton.addEventListener("click", () => {
+
+            if (localStorage.getItem(likeStorageKey)) return;
+
+            fetch(`https://nar4frame-analytics.nar4frame.workers.dev/like/${artworkId}`, {
+                method: "POST"
+            })
+
+            .then(response => {
+
+                if (!response.ok) {
+                    throw new Error("Failed to save Like");
+                }
+
+                return response.json();
+
+            })
+
+            .then(() => {
+
+                localStorage.setItem(likeStorageKey, "true");
+                updateLikeDisplay();
+
+            })
+
+            .catch(error => {
+                console.error("Like Counter Error:", error);
+            });
+
+        });
+
+    }
+
+
+    // ==================================================
+    // RELATED WORKS
+    // ==================================================
+
+    const relatedGallery = document.getElementById("related-gallery");
+
+    if (relatedGallery) {
+
+        relatedGallery.innerHTML = "";
+
+        const relatedWorks = artworks.filter(item =>
+            item.category === currentArtwork.category &&
+            item.id !== currentArtwork.id
+        );
+
+        relatedWorks.slice(0, 3).forEach(item => {
+
+            const card = document.createElement("a");
+            card.href = `artwork.html?id=${item.id}`;
+            card.className = "gallery-item";
+
+            const img = document.createElement("img");
+            img.src = item.image;
+            img.alt = item.title;
+            img.draggable = false;
+
+            img.style.pointerEvents = "none";
+            img.style.webkitUserDrag = "none";
+            img.style.webkitTouchCallout = "none";
+            img.style.userSelect = "none";
+            img.style.webkitUserSelect = "none";
+
+            const protection = document.createElement("div");
+            protection.className = "image-protection";
+
+            const title = document.createElement("h3");
+            title.textContent = item.title;
+
+            card.appendChild(img);
+            card.appendChild(protection);
+            card.appendChild(title);
+
+            relatedGallery.appendChild(card);
+
+        });
+
+    }
+
+
+    // ==================================================
+    // PREVIOUS & NEXT
+    // ==================================================
+
+    const categoryArtworks = artworks.filter(item =>
+        item.category === currentArtwork.category
+    );
+
+    const currentIndex = categoryArtworks.findIndex(item =>
+        item.id === currentArtwork.id
+    );
+
+    const previousButton = document.getElementById("previous-artwork");
+    const nextButton = document.getElementById("next-artwork");
+
+    if (currentIndex > 0) {
+
+        previousButton.href =
+            `artwork.html?id=${categoryArtworks[currentIndex - 1].id}`;
+
+    } else {
+
+        previousButton.remove();
+
+    }
+
+    if (currentIndex < categoryArtworks.length - 1) {
+
+        nextButton.href =
+            `artwork.html?id=${categoryArtworks[currentIndex + 1].id}`;
+
+    } else {
+
+        nextButton.remove();
+
+    }
 
 });
