@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,205 +10,261 @@
 
 <style>
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f7f6f2;
-  color: #222;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7f6f2;
+    color: #222;
 }
 
 a {
-  color: inherit;
-  text-decoration: none;
+    color: inherit;
+    text-decoration: none;
 }
 
+/* HEADER */
+
 header {
-  height: 78px;
-  padding: 0 5.5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #e5e3de;
+    height: 78px;
+    padding: 0 5.5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5e3de;
 }
 
 .logo {
-  font-size: 23px;
-  font-weight: 700;
+    font-size: 23px;
+    font-weight: 700;
 }
 
 nav {
-  display: flex;
-  gap: 32px;
-  font-size: 14px;
+    display: flex;
+    gap: 32px;
+    font-size: 14px;
 }
 
 nav a:hover {
-  opacity: 0.55;
+    opacity: 0.55;
 }
 
+/* PAGE INTRO */
+
 .page-intro {
-  padding: 85px 5.5% 45px;
+    padding: 85px 5.5% 45px;
 }
 
 .eyebrow {
-  font-size: 11px;
-  letter-spacing: 4px;
-  color: #888;
-  margin-bottom: 18px;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #888;
+    margin-bottom: 18px;
 }
 
 h1 {
-  font-size: 42px;
-  font-weight: 400;
-  margin-bottom: 16px;
+    font-size: 42px;
+    font-weight: 400;
+    margin-bottom: 16px;
 }
 
 .intro-text {
-  font-size: 15px;
-  color: #777;
-  line-height: 1.8;
+    font-size: 15px;
+    color: #777;
+    line-height: 1.8;
 }
 
+/* GALLERY */
+
 .gallery {
-  padding: 20px 5.5% 110px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 42px 24px;
+    padding: 20px 5.5% 110px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 42px 24px;
 }
 
 .photo-card {
-  cursor: pointer;
+    display: block;
+    width: 100%;
+    cursor: pointer;
 }
 
-.photo-card img {
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  display: block;
-  transition: opacity 0.3s ease;
+.photo-thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+}
+
+.photo-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    user-select: none;
+}
+
+/* IMAGE PROTECTION */
+
+.image-protection {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background: rgba(255, 255, 255, 0);
+    cursor: pointer;
+    -webkit-touch-callout: default;
+    -webkit-user-select: none;
+    user-select: none;
 }
 
 .photo-card:hover img {
-  opacity: 0.82;
+    opacity: 0.82;
 }
 
 .photo-title {
-  font-size: 17px;
-  font-weight: 400;
-  margin-top: 15px;
+    font-size: 17px;
+    font-weight: 400;
+    margin-top: 15px;
 }
 
+/* FOOTER */
+
 footer {
-  border-top: 1px solid #e5e3de;
-  padding: 35px 5.5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: #777;
-  font-size: 13px;
+    border-top: 1px solid #e5e3de;
+    padding: 35px 5.5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #777;
+    font-size: 13px;
 }
 
 .instagram {
-  color: #222;
-  font-size: 16px;
+    color: #222;
+    font-size: 16px;
 }
 
+/* MODAL */
+
 .modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.94);
-  z-index: 10;
-  padding: 35px;
-  align-items: center;
-  justify-content: center;
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.94);
+    z-index: 1000;
+    padding: 35px;
+    align-items: center;
+    justify-content: center;
 }
 
 .modal.active {
-  display: flex;
+    display: flex;
 }
 
 .modal-content {
-  max-width: 1000px;
-  width: 100%;
-  text-align: center;
-  color: white;
+    max-width: 1000px;
+    width: 100%;
+    text-align: center;
+    color: white;
 }
 
 .modal-content img {
-  max-width: 100%;
-  max-height: 72vh;
-  object-fit: contain;
+    max-width: 100%;
+    max-height: 72vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    user-select: none;
 }
 
 .modal-content h2 {
-  font-size: 22px;
-  font-weight: 400;
-  margin-top: 20px;
+    font-size: 22px;
+    font-weight: 400;
+    margin-top: 20px;
 }
 
 .modal-content p {
-  color: #bbb;
-  font-size: 14px;
-  margin-top: 10px;
+    color: #bbb;
+    font-size: 14px;
+    margin-top: 10px;
 }
 
 .close {
-  position: absolute;
-  top: 25px;
-  right: 35px;
-  color: white;
-  font-size: 34px;
-  cursor: pointer;
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    color: white;
+    font-size: 34px;
+    cursor: pointer;
 }
 
+/* RESPONSIVE */
+
 @media (max-width: 800px) {
-  .gallery {
-    grid-template-columns: repeat(2, 1fr);
-  }
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
 
-  nav {
-    gap: 15px;
-    font-size: 12px;
-  }
+    nav {
+        gap: 15px;
+        font-size: 12px;
+    }
 
-  h1 {
-    font-size: 34px;
-  }
+    h1 {
+        font-size: 34px;
+    }
 }
 
 @media (max-width: 550px) {
-  header {
-    height: auto;
-    padding: 22px 5%;
-    flex-direction: column;
-    gap: 20px;
-  }
+    header {
+        height: auto;
+        padding: 22px 5%;
+        flex-direction: column;
+        gap: 20px;
+    }
 
-  nav {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
 
-  .page-intro {
-    padding: 55px 5% 30px;
-  }
+    .page-intro {
+        padding: 55px 5% 30px;
+    }
 
-  .gallery {
-    grid-template-columns: 1fr;
-    padding: 15px 5% 70px;
-    gap: 32px;
-  }
+    .gallery {
+        grid-template-columns: 1fr;
+        padding: 15px 5% 70px;
+        gap: 32px;
+    }
 
-  footer {
-    flex-direction: column;
-    gap: 18px;
-    text-align: center;
-  }
+    .modal {
+        padding: 20px;
+    }
+
+    .modal-content img {
+        max-height: 65vh;
+    }
+
+    .close {
+        top: 15px;
+        right: 20px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 18px;
+        text-align: center;
+    }
 }
 </style>
 </head>
@@ -215,138 +272,234 @@ footer {
 <body>
 
 <header>
-  <a href="index.html" class="logo">nar4frame</a>
+    <a href="index.html" class="logo">nar4frame</a>
 
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="landscape.html">Landscape</a>
-    <a href="nature.html">Nature</a>
-    <a href="travel.html">Travel</a>
-    <a href="about.html">About</a>
-  </nav>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="landscape.html">Landscape</a>
+        <a href="nature.html">Nature</a>
+        <a href="travel.html">Travel</a>
+        <a href="about.html">About</a>
+    </nav>
 </header>
 
 <section class="page-intro">
-  <p class="eyebrow">SELECTED COLLECTION</p>
-  <h1>Nature Photography</h1>
-  <p class="intro-text">
-    Wildlife, flowers and macro photography.
-  </p>
+    <p class="eyebrow">SELECTED COLLECTION</p>
+    <h1>Nature Photography</h1>
+    <p class="intro-text">
+        Wildlife, flowers and macro photography.
+    </p>
 </section>
 
-<section class="gallery" id="photoGallery">
-  <!-- Photos loaded automatically from data/photos.json -->
-</section>
+<section class="gallery" id="photoGallery"></section>
 
 <footer>
-  <p>© 2026 Ivan Setiawan · nar4frame</p>
+    <p>© 2026 Ivan Setiawan · nar4frame</p>
 
-  <a class="instagram"
-     href="https://www.instagram.com/nar4frame/"
-     target="_blank"
-     rel="noopener noreferrer">
-    Instagram @nar4frame
-  </a>
+    <a class="instagram"
+       href="https://www.instagram.com/nar4frame/"
+       target="_blank"
+       rel="noopener noreferrer">
+        Instagram @nar4frame
+    </a>
 </footer>
 
-<div class="modal" id="photoModal" onclick="closePhoto()">
-  <span class="close">&times;</span>
+<!-- PHOTO MODAL -->
 
-  <div class="modal-content" onclick="event.stopPropagation()">
-    <img id="modalImage" src="" alt="">
-    <h2 id="modalTitle"></h2>
-    <p id="modalLocation"></p>
-  </div>
+<div class="modal" id="photoModal" onclick="closePhoto()">
+
+    <span class="close">&times;</span>
+
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <img id="modalImage" src="" alt="">
+        <h2 id="modalTitle"></h2>
+        <p id="modalLocation"></p>
+    </div>
+
 </div>
 
 <script>
-async function loadNaturePhotos() {
-  const gallery = document.getElementById("photoGallery");
 
-  try {
-    const response = await fetch("data/photos.json");
-
-    if (!response.ok) {
-      throw new Error("Unable to load photos.json");
-    }
-
-    const data = await response.json();
-    const photos = data.nature || [];
-
-    photos.forEach(photo => {
-      const card = document.createElement("article");
-      card.className = "photo-card";
-
-      card.onclick = () => {
-        openPhoto(
-          photo.title,
-          photo.image,
-          photo.location || ""
-        );
-      };
-
-      const img = document.createElement("img");
-      img.src = photo.image;
-      img.alt = photo.title;
-      img.loading = "lazy";
-
-      const title = document.createElement("h2");
-      title.className = "photo-title";
-      title.textContent = photo.title;
-
-      card.appendChild(img);
-      card.appendChild(title);
-
-      gallery.appendChild(card);
-    });
-
-  } catch (error) {
-    console.error("Unable to load Nature photos:", error);
-  }
-}
+/* OPEN PHOTO */
 
 function openPhoto(title, image, location) {
-  document.getElementById("modalImage").src = image;
-  document.getElementById("modalTitle").textContent = title;
-  document.getElementById("modalLocation").textContent = location;
 
-  document.getElementById("photoModal").classList.add("active");
+    const modal = document.getElementById("photoModal");
+
+    document.getElementById("modalImage").src = image;
+
+    document.getElementById("modalImage").alt = title;
+
+    document.getElementById("modalTitle").textContent = title;
+
+    const locationElement =
+        document.getElementById("modalLocation");
+
+    locationElement.textContent = location || "";
+
+    locationElement.style.display =
+        location ? "block" : "none";
+
+    modal.classList.add("active");
+
+    document.body.style.overflow = "hidden";
 }
+
+
+/* CLOSE PHOTO */
 
 function closePhoto() {
-  document.getElementById("photoModal").classList.remove("active");
+
+    document.getElementById("photoModal").classList.remove("active");
+
+    document.getElementById("modalImage").src = "";
+
+    document.body.style.overflow = "";
 }
 
+
+/* ESCAPE KEY */
+
 document.addEventListener("keydown", function(event) {
-  if (event.key === "Escape") {
-    closePhoto();
-  }
-});
 
-loadNaturePhotos();
-</script>
-
-<script>
-// NAR4FRAME PHOTO PROTECTION
-
-document.addEventListener("contextmenu", function(event) {
-    if (event.target.closest(".gallery img, .modal img")) {
-        event.preventDefault();
+    if (event.key === "Escape") {
+        closePhoto();
     }
+
 });
+
+
+/* CLOSE BUTTON */
+
+document.querySelector(".close").addEventListener("click", function(event) {
+
+    event.stopPropagation();
+
+    closePhoto();
+
+});
+
+
+/* LOAD NATURE PHOTOS */
+
+document.addEventListener("DOMContentLoaded", async function() {
+
+    const gallery = document.getElementById("photoGallery");
+
+    try {
+
+        const response = await fetch("data/photos.json");
+
+        if (!response.ok) {
+            throw new Error("Unable to load photos.json");
+        }
+
+        const data = await response.json();
+
+        const photos = data.nature || [];
+
+        photos.forEach(photo => {
+
+            /* PHOTO LINK */
+
+            const card = document.createElement("a");
+
+            card.href = "artwork.html?id=" +
+                encodeURIComponent(photo.id || photo.title || "nature");
+
+            card.className = "photo-card";
+
+
+            /* THUMBNAIL */
+
+            const thumb = document.createElement("div");
+
+            thumb.className = "photo-thumb";
+
+
+            /* IMAGE */
+
+            const img = document.createElement("img");
+
+            img.src = photo.image;
+
+            img.alt = photo.title || "Nature";
+
+            img.loading = "lazy";
+
+            img.draggable = false;
+
+
+            /* TRANSPARENT PROTECTION */
+
+            const protection = document.createElement("div");
+
+            protection.className = "image-protection";
+
+            protection.setAttribute("aria-hidden", "true");
+
+
+            /* TITLE */
+
+            const title = document.createElement("h2");
+
+            title.className = "photo-title";
+
+            title.textContent = photo.title || "";
+
+
+            /* BUILD CARD */
+
+            thumb.appendChild(img);
+
+            thumb.appendChild(protection);
+
+            card.appendChild(thumb);
+
+            card.appendChild(title);
+
+
+            /* NORMAL TAP OPENS MODAL */
+
+            card.addEventListener("click", function(event) {
+
+                event.preventDefault();
+
+                openPhoto(
+                    photo.title || "",
+                    photo.image,
+                    photo.location || ""
+                );
+
+            });
+
+
+            gallery.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error("Unable to load Nature photos:", error);
+
+        gallery.textContent = "Unable to load photographs.";
+
+    }
+
+});
+
+
+/* IMAGE DRAG PROTECTION */
 
 document.addEventListener("dragstart", function(event) {
-    if (event.target.closest(".gallery img, .modal img")) {
+
+    if (event.target.tagName === "IMG") {
         event.preventDefault();
     }
+
 });
 
-document.addEventListener("DOMContentLoaded", function() {
-    document.querySelectorAll(".gallery img, .modal img").forEach(img => {
-        img.draggable = false;
-    });
-});
-</script>  
+</script>
 
 </body>
 </html>
