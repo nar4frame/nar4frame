@@ -49,7 +49,11 @@ nav {
     font-size: 14px;
 }
 
-/* INTRO */
+nav a:hover {
+    opacity: 0.55;
+}
+
+/* PAGE INTRO */
 
 .page-intro {
     padding: 85px 5.5% 45px;
@@ -87,35 +91,41 @@ h1 {
     display: block;
     width: 100%;
     cursor: pointer;
+    position: relative;
 }
 
 .photo-thumb {
     position: relative;
     width: 100%;
     aspect-ratio: 3 / 2;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
     overflow: hidden;
 }
 
-/* TRANSPARENT PROTECTION LAYERS */
+.photo-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    user-select: none;
+}
 
-.protection-layer {
+/* TRANSPARENT PROTECTION OVERLAY */
+
+.image-protection {
     position: absolute;
     inset: 0;
-    background: transparent;
-    z-index: 2;
+    z-index: 5;
+    background: rgba(255, 255, 255, 0);
+    cursor: pointer;
+    -webkit-touch-callout: default;
     -webkit-user-select: none;
     user-select: none;
-    -webkit-touch-callout: default;
 }
 
-.protection-layer.second {
-    z-index: 3;
-}
-
-.photo-card:hover .photo-thumb {
+.photo-card:hover img {
     opacity: 0.82;
 }
 
@@ -173,6 +183,9 @@ footer {
     height: auto;
     object-fit: contain;
     margin: 0 auto;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    user-select: none;
 }
 
 .modal-content h2 {
@@ -262,6 +275,7 @@ footer {
 <body>
 
 <header>
+
     <a href="index.html" class="logo">nar4frame</a>
 
     <nav>
@@ -271,27 +285,36 @@ footer {
         <a href="travel.html">Travel</a>
         <a href="about.html">About</a>
     </nav>
+
 </header>
 
 <section class="page-intro">
+
     <p class="eyebrow">SELECTED COLLECTION</p>
+
     <h1>Landscape Photography</h1>
+
     <p class="intro-text">
         Mountains, forests and open landscapes.
     </p>
+
 </section>
 
 <section class="gallery" id="photoGallery"></section>
 
 <footer>
+
     <p>© 2026 Ivan Setiawan · nar4frame</p>
 
     <a class="instagram"
        href="https://www.instagram.com/nar4frame/"
        target="_blank"
        rel="noopener">
+
        Instagram @nar4frame
+
     </a>
+
 </footer>
 
 <!-- PHOTO MODAL -->
@@ -309,6 +332,7 @@ footer {
         <p id="modalLocation"></p>
 
     </div>
+
 </div>
 
 <script>
@@ -373,7 +397,7 @@ document.querySelector(".close").addEventListener("click", function(event) {
 });
 
 
-/* LOAD PHOTOS */
+/* LOAD PHOTO DATA */
 
 document.addEventListener("DOMContentLoaded", async function() {
 
@@ -384,7 +408,7 @@ document.addEventListener("DOMContentLoaded", async function() {
         const response = await fetch("data/photos.json");
 
         if (!response.ok) {
-            throw new Error("Failed to load photos.json: " + response.status);
+            throw new Error("Failed to load photos.json");
         }
 
         const data = await response.json();
@@ -403,36 +427,36 @@ document.addEventListener("DOMContentLoaded", async function() {
             card.className = "photo-card";
 
 
-            /* PHOTO THUMBNAIL */
+            /* THUMBNAIL */
 
             const thumb = document.createElement("div");
 
             thumb.className = "photo-thumb";
 
-            thumb.style.backgroundImage =
-                `url("${photo.image}")`;
+
+            /* ACTUAL IMAGE */
+
+            const image = document.createElement("img");
+
+            image.src = photo.image;
+
+            image.alt = photo.title || "Landscape";
+
+            image.loading = "lazy";
+
+            image.draggable = false;
 
 
-            /* FIRST TRANSPARENT LAYER */
+            /* TRANSPARENT OVERLAY */
 
-            const layerOne = document.createElement("div");
+            const protection = document.createElement("div");
 
-            layerOne.className = "protection-layer";
+            protection.className = "image-protection";
 
-
-            /* SECOND TRANSPARENT LAYER */
-
-            const layerTwo = document.createElement("div");
-
-            layerTwo.className = "protection-layer second";
+            protection.setAttribute("aria-hidden", "true");
 
 
-            thumb.appendChild(layerOne);
-
-            thumb.appendChild(layerTwo);
-
-
-            /* PHOTO TITLE */
+            /* TITLE */
 
             const title = document.createElement("h2");
 
@@ -443,12 +467,16 @@ document.addEventListener("DOMContentLoaded", async function() {
 
             /* BUILD CARD */
 
+            thumb.appendChild(image);
+
+            thumb.appendChild(protection);
+
             card.appendChild(thumb);
 
             card.appendChild(title);
 
 
-            /* NORMAL CLICK OPENS MODAL */
+            /* NORMAL TAP OPENS MODAL */
 
             card.addEventListener("click", function(event) {
 
