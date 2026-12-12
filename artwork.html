@@ -13,7 +13,7 @@
     <meta name="description"
           content="Fine Art Photography by nar4frame">
 
-          <link rel="canonical" href="">
+    <link rel="canonical" href="">
 
     <meta property="og:type" content="article">
 
@@ -40,6 +40,31 @@
     <link rel="stylesheet"
           href="css/style.css">
 
+    <!-- ARTWORK IMAGE PROTECTION -->
+
+    <style>
+
+    .artwork-image {
+        position: relative;
+    }
+
+    .artwork-image img {
+        pointer-events: none;
+        -webkit-user-drag: none;
+        -webkit-touch-callout: none;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .artwork-image .image-protection {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        background: rgba(255, 255, 255, 0);
+    }
+
+    </style>
+
 </head>
 
 <body>
@@ -59,8 +84,11 @@
         <div class="artwork-image">
 
             <img id="artwork-image"
-                src=""
-                alt="">
+                 src=""
+                 alt=""
+                 draggable="false">
+
+            <div class="image-protection"></div>
 
         </div>
 
@@ -69,7 +97,7 @@
 </section>
 
 <!-- =======================================================
-     TODO : ARTWORK INFORMATION
+     ARTWORK INFORMATION
 ======================================================== -->
 
 <section id="artwork-info">
@@ -89,7 +117,7 @@
             <span class="meta-dot">•</span>
 
             <button id="like-button" class="like-button">
-                    ❤️ Like
+                ❤️ Like
             </button>
 
             <span id="artwork-likes">0 Likes</span>
@@ -117,9 +145,7 @@
     <div class="container">
 
         <h2>
-
             Behind the Frame
-
         </h2>
 
         <p id="artwork-story"></p>
@@ -127,7 +153,6 @@
     </div>
 
 </section>
-
 
 <!-- ===================================================
      ARTWORK NAVIGATION
@@ -142,7 +167,7 @@
             <a id="previous-artwork" href="#">← Previous</a>
 
             <a id="gallery-artwork"
-                href="gallery.html">Gallery</a>
+               href="gallery.html">Gallery</a>
 
             <a id="next-artwork" href="#">Next →</a>
 
@@ -169,7 +194,7 @@
         </div>
 
         <div class="gallery-grid"
-            id="related-gallery">
+             id="related-gallery">
 
         </div>
 
