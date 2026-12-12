@@ -28,6 +28,8 @@ a {
     text-decoration: none;
 }
 
+/* HEADER */
+
 header {
     height: 78px;
     padding: 0 5.5%;
@@ -52,6 +54,8 @@ nav a:hover {
     opacity: 0.55;
 }
 
+/* PAGE INTRO */
+
 .page-intro {
     padding: 85px 5.5% 45px;
 }
@@ -75,6 +79,8 @@ h1 {
     line-height: 1.8;
 }
 
+/* GALLERY */
+
 .gallery {
     padding: 20px 5.5% 110px;
     display: grid;
@@ -84,18 +90,20 @@ h1 {
 
 .photo-card {
     display: block;
+    width: 100%;
     cursor: pointer;
 }
 
-.photo-card img {
+.photo-thumb {
     width: 100%;
     aspect-ratio: 3 / 2;
-    object-fit: cover;
-    display: block;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     transition: opacity 0.3s ease;
 }
 
-.photo-card:hover img {
+.photo-card:hover .photo-thumb {
     opacity: 0.82;
 }
 
@@ -104,6 +112,8 @@ h1 {
     font-weight: 400;
     margin-top: 15px;
 }
+
+/* FOOTER */
 
 footer {
     border-top: 1px solid #e5e3de;
@@ -175,6 +185,8 @@ footer {
     font-weight: 300;
 }
 
+/* RESPONSIVE */
+
 @media (max-width: 800px) {
 
     .gallery {
@@ -240,6 +252,8 @@ footer {
 
 <body>
 
+<!-- HEADER -->
+
 <header>
 
     <a href="index.html" class="logo">nar4frame</a>
@@ -254,6 +268,9 @@ footer {
 
 </header>
 
+
+<!-- PAGE INTRO -->
+
 <section class="page-intro">
 
     <p class="eyebrow">SELECTED COLLECTION</p>
@@ -266,8 +283,14 @@ footer {
 
 </section>
 
+
+<!-- GALLERY -->
+
 <section class="gallery" id="photoGallery">
 </section>
+
+
+<!-- FOOTER -->
 
 <footer>
 
@@ -277,10 +300,13 @@ footer {
        href="https://www.instagram.com/nar4frame/"
        target="_blank"
        rel="noopener">
+
        Instagram @nar4frame
+
     </a>
 
 </footer>
+
 
 <!-- PHOTO MODAL -->
 
@@ -300,13 +326,21 @@ footer {
 
 </div>
 
+
+<!-- JAVASCRIPT -->
+
 <script>
+
+// OPEN PHOTO MODAL
 
 function openPhoto(title, image, location) {
 
-    document.getElementById("modalImage").src = image;
+    const modal = document.getElementById("photoModal");
 
-    document.getElementById("modalImage").alt = title;
+    const modalImage = document.getElementById("modalImage");
+
+    modalImage.src = image;
+    modalImage.alt = title;
 
     document.getElementById("modalTitle").textContent = title;
 
@@ -318,11 +352,13 @@ function openPhoto(title, image, location) {
     locationElement.style.display =
         location ? "block" : "none";
 
-    document.getElementById("photoModal").classList.add("active");
+    modal.classList.add("active");
 
     document.body.style.overflow = "hidden";
 }
 
+
+// CLOSE MODAL
 
 function closePhoto() {
 
@@ -332,6 +368,8 @@ function closePhoto() {
 
 }
 
+
+// ESCAPE KEY
 
 document.addEventListener("keydown", function(event) {
 
@@ -362,7 +400,8 @@ document.addEventListener("DOMContentLoaded", async function() {
 
         photos.forEach(photo => {
 
-            // LINK WRAPPER
+            // PHOTO LINK
+
             const card = document.createElement("a");
 
             card.href = photo.image;
@@ -370,16 +409,21 @@ document.addEventListener("DOMContentLoaded", async function() {
             card.className = "photo-card";
 
 
-            const image = document.createElement("img");
+            // PHOTO THUMBNAIL - CSS BACKGROUND
 
-            image.src = photo.image;
+            const photoThumb = document.createElement("div");
 
-            image.alt = photo.title;
+            photoThumb.className = "photo-thumb";
 
-            image.loading = "lazy";
+            photoThumb.style.backgroundImage =
+                `url("${photo.image}")`;
 
-            image.draggable = false;
+            photoThumb.setAttribute("role", "img");
 
+            photoThumb.setAttribute("aria-label", photo.title);
+
+
+            // PHOTO TITLE
 
             const title = document.createElement("h2");
 
@@ -388,12 +432,15 @@ document.addEventListener("DOMContentLoaded", async function() {
             title.textContent = photo.title;
 
 
-            card.appendChild(image);
+            // BUILD CARD
+
+            card.appendChild(photoThumb);
 
             card.appendChild(title);
 
 
             // NORMAL CLICK OPENS MODAL
+
             card.addEventListener("click", function(event) {
 
                 event.preventDefault();
@@ -417,17 +464,6 @@ document.addEventListener("DOMContentLoaded", async function() {
 
         gallery.textContent = "Unable to load photographs.";
 
-    }
-
-});
-
-
-// DISABLE IMAGE DRAG
-
-document.addEventListener("dragstart", function(event) {
-
-    if (event.target.closest("img")) {
-        event.preventDefault();
     }
 
 });
