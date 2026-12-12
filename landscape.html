@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -79,7 +80,9 @@
       gap: 42px 24px;
     }
 
-   
+    .photo-card {
+      cursor: pointer;
+    }
 
     .photo-card img {
       width: 100%;
@@ -114,12 +117,14 @@
       font-size: 16px;
     }
 
+    /* MODAL */
+
     .modal {
       display: none;
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.94);
-      z-index: 10;
+      z-index: 1000;
       padding: 35px;
       align-items: center;
       justify-content: center;
@@ -139,7 +144,10 @@
     .modal-content img {
       max-width: 100%;
       max-height: 72vh;
+      width: auto;
+      height: auto;
       object-fit: contain;
+      margin: 0 auto;
     }
 
     .modal-content h2 {
@@ -202,6 +210,19 @@
         gap: 32px;
       }
 
+      .modal {
+        padding: 20px;
+      }
+
+      .modal-content img {
+        max-height: 65vh;
+      }
+
+      .close {
+        top: 15px;
+        right: 20px;
+      }
+
       footer {
         flex-direction: column;
         gap: 18px;
@@ -209,9 +230,12 @@
       }
     }
   </style>
+
 </head>
 
 <body>
+
+  <!-- HEADER -->
 
   <header>
     <a href="index.html" class="logo">nar4frame</a>
@@ -225,124 +249,214 @@
     </nav>
   </header>
 
+
+  <!-- PAGE INTRO -->
+
   <section class="page-intro">
     <p class="eyebrow">SELECTED COLLECTION</p>
+
     <h1>Landscape Photography</h1>
+
     <p class="intro-text">
       Mountains, forests and open landscapes.
     </p>
   </section>
 
+
+  <!-- GALLERY -->
+
   <section class="gallery" id="photoGallery">
-  <!-- Photos will be loaded from data/photos.json -->
-</section>
+    <!-- Photos loaded from data/photos.json -->
+  </section>
+
+
+  <!-- FOOTER -->
 
   <footer>
     <p>© 2026 Ivan Setiawan · nar4frame</p>
+
     <a class="instagram"
        href="https://www.instagram.com/nar4frame/"
-       target="_blank">
+       target="_blank"
+       rel="noopener">
       Instagram @nar4frame
     </a>
   </footer>
 
+
+  <!-- PHOTO MODAL -->
+
   <div class="modal" id="photoModal" onclick="closePhoto()">
-    <span class="close">&times;</span>
+
+    <span class="close" onclick="closePhoto()">&times;</span>
 
     <div class="modal-content" onclick="event.stopPropagation()">
+
       <img id="modalImage" src="" alt="">
+
       <h2 id="modalTitle"></h2>
+
       <p id="modalLocation"></p>
+
     </div>
+
   </div>
 
+
+  <!-- JAVASCRIPT -->
+
   <script>
+
     function openPhoto(title, image, location) {
-  document.getElementById("modalImage").src = image;
-  document.getElementById("modalTitle").textContent = title;
 
-  const locationElement = document.getElementById("modalLocation");
-  locationElement.textContent = location || "";
-  locationElement.style.display = location ? "block" : "none";
+      const modal = document.getElementById("photoModal");
 
-  document.getElementById("photoModal").classList.add("active");
-}
+      const modalImage = document.getElementById("modalImage");
 
-function closePhoto() {
-  document.getElementById("photoModal").classList.remove("active");
-}
+      modalImage.src = image;
+      modalImage.alt = title;
 
-document.addEventListener("keydown", function(event) {
-  if (event.key === "Escape") {
-    closePhoto();
-  }
-});
+      document.getElementById("modalTitle").textContent = title;
 
-// LOAD PHOTO DATA
-document.addEventListener("DOMContentLoaded", async function() {
-  const gallery = document.getElementById("photoGallery");
+      const locationElement = document.getElementById("modalLocation");
 
-  try {
-    const response = await fetch("data/photos.json");
+      locationElement.textContent = location || "";
 
-    if (!response.ok) {
-      throw new Error("Failed to load photo data");
+      locationElement.style.display = location ? "block" : "none";
+
+      modal.classList.add("active");
+
+      document.body.style.overflow = "hidden";
     }
 
-    const data = await response.json();
-    const photos = data.landscape || [];
 
-    photos.forEach(photo => {
-      const card = document.createElement("article");
-      card.className = "photo-card";
+    function closePhoto() {
 
-      const image = document.createElement("img");
-      image.src = photo.image;
-      image.alt = photo.title;
-      image.loading = "lazy";
-      image.draggable = false;
+      document.getElementById("photoModal").classList.remove("active");
 
-      const title = document.createElement("h2");
-      title.className = "photo-title";
-      title.textContent = photo.title;
+      document.body.style.overflow = "";
 
-     
+    }
 
-      card.appendChild(image);
-      
-      card.appendChild(title);
 
-      gallery.appendChild(card);
+    // CLOSE WITH ESCAPE
+
+    document.addEventListener("keydown", function(event) {
+
+      if (event.key === "Escape") {
+        closePhoto();
+      }
+
     });
 
-  } catch (error) {
-    console.error("Gallery error:", error);
-    gallery.textContent = "Unable to load photographs.";
-  }
-});
+
+    // LOAD PHOTO DATA
+
+    document.addEventListener("DOMContentLoaded", async function() {
+
+      const gallery = document.getElementById("photoGallery");
+
+      try {
+
+        const response = await fetch("data/photos.json");
+
+        if (!response.ok) {
+          throw new Error("Failed to load photo data");
+        }
+
+        const data = await response.json();
+
+        const photos = data.landscape || [];
+
+        photos.forEach(photo => {
+
+          const card = document.createElement("article");
+
+          card.className = "photo-card";
+
+
+          const image = document.createElement("img");
+
+          image.src = photo.image;
+
+          image.alt = photo.title;
+
+          image.loading = "lazy";
+
+          image.draggable = false;
+
+
+          const title = document.createElement("h2");
+
+          title.className = "photo-title";
+
+          title.textContent = photo.title;
+
+
+          card.appendChild(image);
+
+          card.appendChild(title);
+
+
+          // OPEN PHOTO MODAL
+
+          card.addEventListener("click", function() {
+
+            openPhoto(
+              photo.title,
+              photo.image,
+              photo.location
+            );
+
+          });
+
+
+          gallery.appendChild(card);
+
+        });
+
+      } catch (error) {
+
+        console.error("Gallery error:", error);
+
+        gallery.textContent = "Unable to load photographs.";
+
+      }
+
+    });
+
+
+    // IMAGE PROTECTION
+
+    document.addEventListener("contextmenu", function(event) {
+
+      event.preventDefault();
+
+    });
+
+
+    document.addEventListener("dragstart", function(event) {
+
+      if (event.target.closest("img")) {
+        event.preventDefault();
+      }
+
+    });
+
+
+    // DISABLE IMAGE DRAG
+
+    document.addEventListener("DOMContentLoaded", function() {
+
+      document.querySelectorAll("img").forEach(img => {
+
+        img.draggable = false;
+
+      });
+
+    });
+
   </script>
 
-<script>
-  
-// NAR4FRAME PHOTO PROTECTION
-
-document.addEventListener("contextmenu", function(event) {
-    event.preventDefault();
-});
-
-document.addEventListener("dragstart", function(event) {
-    if (event.target.closest("img")) {
-        event.preventDefault();
-    }
-});
-
-// Proteksi foto yang dimuat secara dinamis
-document.addEventListener("DOMContentLoaded", function() {
-    document.querySelectorAll("img").forEach(img => {
-        img.draggable = false;
-    });
-});
-</script>
-  
 </body>
 </html>
