@@ -404,7 +404,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 
             const card = document.createElement("a");
 
-            card.href = photo.image;
+            card.href = "artwork.html?id=" + encodeURIComponent(photo.id || photo.title);
 
             card.className = "photo-card";
 
