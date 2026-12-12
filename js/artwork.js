@@ -38,9 +38,15 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
 
         // FIND CURRENT ARTWORK
-        const currentArtwork = artworks.find(
-            item => item.id === artworkId
-        );
+const currentArtwork = artworkId === "featured"
+    ? {
+        id: "featured",
+        title: "Featured Photography",
+        image: "images/featured.webp",
+        location: "",
+        category: "Featured"
+    }
+    : artworks.find(item => item.id === artworkId);
 
         if (!currentArtwork) {
             console.warn("Artwork not found:", artworkId);
