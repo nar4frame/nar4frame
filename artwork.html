@@ -28,15 +28,15 @@
             min-height: 100vh;
         }
 
-        /* VIEWER */
+        /* IMMERSIVE PHOTO VIEWER */
         .immersive-viewer {
             width: 100%;
-            min-height: calc(100vh - 80px);
-            min-height: calc(100svh - 80px);
+            height: calc(100vh - 70px);
+            height: calc(100svh - 70px);
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 24px;
+            padding: 0;
             box-sizing: border-box;
             background: #111;
         }
@@ -44,8 +44,9 @@
         .artwork-image {
             position: relative;
             width: 100%;
-            max-width: 1440px;
-            aspect-ratio: 16 / 9;
+            height: 100%;
+            max-width: none;
+            aspect-ratio: auto;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -68,38 +69,37 @@
             background: transparent;
         }
 
-        /* INFORMATION */
+        /* PHOTO INFORMATION */
         .artwork-information {
-            max-width: 1440px;
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 18px 32px 30px;
+            padding: 10px 24px 18px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 20px;
+            gap: 16px;
             box-sizing: border-box;
             color: #f7f6f2;
         }
 
         .artwork-details h1 {
-            margin: 0 0 6px;
-            font-size: 22px;
+            margin: 0 0 4px;
+            font-size: 16px;
             font-weight: 400;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.2px;
         }
 
         .artwork-details p {
-            margin: 4px 0;
-            font-size: 12px;
+            margin: 3px 0;
+            font-size: 11px;
             color: #aaa;
-            letter-spacing: 0.5px;
         }
 
         .artwork-actions {
             display: flex;
             align-items: center;
-            gap: 18px;
-            font-size: 12px;
+            gap: 12px;
+            font-size: 10px;
             color: #aaa;
         }
 
@@ -143,7 +143,7 @@
             color: #fff;
         }
 
-        /* KEEP REQUIRED ELEMENTS FOR artwork.js */
+        /* HIDDEN DATA REQUIRED BY artwork.js */
         .hidden-artwork-data {
             display: none !important;
         }
@@ -160,15 +160,17 @@
 
         /* MOBILE */
         @media (max-width: 768px) {
+
             .immersive-viewer {
+                height: calc(100svh - 60px);
                 min-height: calc(100svh - 60px);
-                padding: 12px;
+                padding: 0;
             }
 
             .artwork-image {
+                width: 100%;
+                height: 100%;
                 aspect-ratio: auto;
-                height: calc(100svh - 100px);
-                max-height: 760px;
             }
 
             .artwork-image img {
@@ -178,16 +180,21 @@
             }
 
             .artwork-information {
-                padding: 12px 18px 22px;
+                padding: 8px 14px 14px;
                 align-items: flex-start;
             }
 
             .artwork-details h1 {
-                font-size: 17px;
+                font-size: 14px;
+            }
+
+            .artwork-details p {
+                font-size: 10px;
             }
 
             .artwork-actions {
-                gap: 10px;
+                font-size: 9px;
+                gap: 8px;
                 flex-wrap: wrap;
                 justify-content: flex-end;
             }
@@ -199,15 +206,16 @@
 
         /* PHONE LANDSCAPE */
         @media (orientation: landscape) and (max-height: 600px) {
+
             .immersive-viewer {
                 height: 100svh;
                 min-height: 100svh;
-                padding: 8px;
+                padding: 0;
             }
 
             .artwork-image {
                 width: 100%;
-                height: calc(100svh - 16px);
+                height: 100%;
                 max-width: none;
                 aspect-ratio: auto;
             }
@@ -218,7 +226,10 @@
                 object-fit: contain;
             }
 
-            .artwork-information,
+            .artwork-information {
+                padding: 6px 14px;
+            }
+
             .artwork-navigation {
                 padding-left: 16px;
                 padding-right: 16px;
