@@ -295,7 +295,8 @@ document.addEventListener("DOMContentLoaded", async function() {
     const photos = data.landscape || [];
 
     photos.forEach(photo => {
-      const card = document.createElement("article");
+      const card = document.createElement("a");
+      card.href = "artwork.html";
       card.className = "photo-card";
 
       const image = document.createElement("img");
@@ -310,10 +311,6 @@ document.addEventListener("DOMContentLoaded", async function() {
 
       card.appendChild(image);
       card.appendChild(title);
-
-      card.addEventListener("click", function() {
-        openPhoto(photo.title, photo.image, photo.location);
-      });
 
       gallery.appendChild(card);
     });
@@ -330,20 +327,18 @@ document.addEventListener("DOMContentLoaded", async function() {
 // NAR4FRAME PHOTO PROTECTION
 
 document.addEventListener("contextmenu", function(event) {
-    if (event.target.closest(".gallery img, .modal img")) {
-        event.preventDefault();
-    }
+    event.preventDefault();
 });
 
 document.addEventListener("dragstart", function(event) {
-    if (event.target.closest(".gallery img, .modal img")) {
+    if (event.target.closest("img")) {
         event.preventDefault();
     }
 });
 
 // Proteksi foto yang dimuat secara dinamis
 document.addEventListener("DOMContentLoaded", function() {
-    document.querySelectorAll(".gallery img, .modal img").forEach(img => {
+    document.querySelectorAll("img").forEach(img => {
         img.draggable = false;
     });
 });
