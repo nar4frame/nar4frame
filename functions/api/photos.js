@@ -33,7 +33,7 @@ export async function onRequestPost({ request, env }) {
       imageBase64
     } = await request.json();
 
-    if (!["landscape", "nature", "travel"].includes(category)) {
+    if (!["landscape", "nature"].includes(category)) {
       return Response.json(
         { error: "Invalid category" },
         { status: 400 }

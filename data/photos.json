@@ -127,52 +127,5 @@
       "image": "images/1796402738014-w-of-n-05.webp",
       "location": "Indonesia"
     }
-  ],
-  "travel": [
-    {
-      "title": "A Moment of Stillness",
-      "image": "images/1796216961804-a-moment-of-stillness.webp",
-      "location": "Lake Kawaguchi, Japan"
-    },
-    {
-      "title": "Beneath the Silent Pagoda",
-      "image": "images/1796217282092-beneath-the-silent-pagoda.webp",
-      "location": "Chureito Pagoda, Yamanashi, Japan"
-    },
-    {
-      "title": "Reflections of Kyoto",
-      "image": "images/1796217404169-reflections-of-kyoto.webp",
-      "location": "Japan"
-    },
-    {
-      "title": "A Quiet Riverside",
-      "image": "images/1796217462116-a-quiet-riverside.webp",
-      "location": "Kyoto, Japan"
-    },
-    {
-      "title": "Along the Old River",
-      "image": "images/1796217519143-along-the-old-river.webp",
-      "location": "Kyoto, Japan"
-    },
-    {
-      "title": "The Red Gate of Silence",
-      "image": "images/1796217719174-the-red-gate-of-silence.webp",
-      "location": "Kyoto, Japan"
-    },
-    {
-      "title": "Through the Temple Gate",
-      "image": "images/1796217764325-through-the-temple-gate.webp",
-      "location": "Kyoto, Japan"
-    },
-    {
-      "title": "Where the River Rests",
-      "image": "images/1796217823386-where-the-river-rests.webp",
-      "location": "Rawa Pening, Central Java, Indonesia"
-    },
-    {
-      "title": "Stories by the Water",
-      "image": "images/1796217880761-stories-by-the-water.webp",
-      "location": "Rawa Pening, Central Java, Indonesia"
-    }
   ]
 }
