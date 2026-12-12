@@ -10,7 +10,6 @@
 <meta name="description" content="Landscape photography by Ivan Setiawan, exploring mountains, forests and open landscapes.">
 
 <style>
-
 * {
     box-sizing: border-box;
     margin: 0;
@@ -50,11 +49,7 @@ nav {
     font-size: 14px;
 }
 
-nav a:hover {
-    opacity: 0.55;
-}
-
-/* PAGE INTRO */
+/* INTRO */
 
 .page-intro {
     padding: 85px 5.5% 45px;
@@ -95,12 +90,29 @@ h1 {
 }
 
 .photo-thumb {
+    position: relative;
     width: 100%;
     aspect-ratio: 3 / 2;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    transition: opacity 0.3s ease;
+    overflow: hidden;
+}
+
+/* TRANSPARENT PROTECTION LAYERS */
+
+.protection-layer {
+    position: absolute;
+    inset: 0;
+    background: transparent;
+    z-index: 2;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: default;
+}
+
+.protection-layer.second {
+    z-index: 3;
 }
 
 .photo-card:hover .photo-thumb {
@@ -188,7 +200,6 @@ footer {
 /* RESPONSIVE */
 
 @media (max-width: 800px) {
-
     .gallery {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -204,7 +215,6 @@ footer {
 }
 
 @media (max-width: 550px) {
-
     header {
         height: auto;
         padding: 22px 5%;
@@ -246,16 +256,12 @@ footer {
         text-align: center;
     }
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
-
 <header>
-
     <a href="index.html" class="logo">nar4frame</a>
 
     <nav>
@@ -265,48 +271,28 @@ footer {
         <a href="travel.html">Travel</a>
         <a href="about.html">About</a>
     </nav>
-
 </header>
 
-
-<!-- PAGE INTRO -->
-
 <section class="page-intro">
-
     <p class="eyebrow">SELECTED COLLECTION</p>
-
     <h1>Landscape Photography</h1>
-
     <p class="intro-text">
         Mountains, forests and open landscapes.
     </p>
-
 </section>
 
-
-<!-- GALLERY -->
-
-<section class="gallery" id="photoGallery">
-</section>
-
-
-<!-- FOOTER -->
+<section class="gallery" id="photoGallery"></section>
 
 <footer>
-
     <p>© 2026 Ivan Setiawan · nar4frame</p>
 
     <a class="instagram"
        href="https://www.instagram.com/nar4frame/"
        target="_blank"
        rel="noopener">
-
        Instagram @nar4frame
-
     </a>
-
 </footer>
-
 
 <!-- PHOTO MODAL -->
 
@@ -323,24 +309,19 @@ footer {
         <p id="modalLocation"></p>
 
     </div>
-
 </div>
-
-
-<!-- JAVASCRIPT -->
 
 <script>
 
-// OPEN PHOTO MODAL
+/* OPEN PHOTO */
 
 function openPhoto(title, image, location) {
 
     const modal = document.getElementById("photoModal");
 
-    const modalImage = document.getElementById("modalImage");
+    document.getElementById("modalImage").src = image;
 
-    modalImage.src = image;
-    modalImage.alt = title;
+    document.getElementById("modalImage").alt = title;
 
     document.getElementById("modalTitle").textContent = title;
 
@@ -358,18 +339,19 @@ function openPhoto(title, image, location) {
 }
 
 
-// CLOSE MODAL
+/* CLOSE PHOTO */
 
 function closePhoto() {
 
     document.getElementById("photoModal").classList.remove("active");
 
-    document.body.style.overflow = "";
+    document.getElementById("modalImage").src = "";
 
+    document.body.style.overflow = "";
 }
 
 
-// ESCAPE KEY
+/* ESCAPE KEY */
 
 document.addEventListener("keydown", function(event) {
 
@@ -380,7 +362,18 @@ document.addEventListener("keydown", function(event) {
 });
 
 
-// LOAD PHOTO DATA
+/* CLOSE BUTTON */
+
+document.querySelector(".close").addEventListener("click", function(event) {
+
+    event.stopPropagation();
+
+    closePhoto();
+
+});
+
+
+/* LOAD PHOTOS */
 
 document.addEventListener("DOMContentLoaded", async function() {
 
@@ -391,7 +384,7 @@ document.addEventListener("DOMContentLoaded", async function() {
         const response = await fetch("data/photos.json");
 
         if (!response.ok) {
-            throw new Error("Failed to load photo data");
+            throw new Error("Failed to load photos.json: " + response.status);
         }
 
         const data = await response.json();
@@ -400,55 +393,71 @@ document.addEventListener("DOMContentLoaded", async function() {
 
         photos.forEach(photo => {
 
-            // PHOTO LINK
+            /* PHOTO LINK */
 
             const card = document.createElement("a");
 
-            card.href = "artwork.html?id=" + encodeURIComponent(photo.id || photo.title);
+            card.href = "artwork.html?id=" +
+                encodeURIComponent(photo.id || photo.title || "landscape");
 
             card.className = "photo-card";
 
 
-            // PHOTO THUMBNAIL - CSS BACKGROUND
+            /* PHOTO THUMBNAIL */
 
-            const photoThumb = document.createElement("div");
+            const thumb = document.createElement("div");
 
-            photoThumb.className = "photo-thumb";
+            thumb.className = "photo-thumb";
 
-            photoThumb.style.backgroundImage =
+            thumb.style.backgroundImage =
                 `url("${photo.image}")`;
 
-            photoThumb.setAttribute("role", "img");
 
-            photoThumb.setAttribute("aria-label", photo.title);
+            /* FIRST TRANSPARENT LAYER */
+
+            const layerOne = document.createElement("div");
+
+            layerOne.className = "protection-layer";
 
 
-            // PHOTO TITLE
+            /* SECOND TRANSPARENT LAYER */
+
+            const layerTwo = document.createElement("div");
+
+            layerTwo.className = "protection-layer second";
+
+
+            thumb.appendChild(layerOne);
+
+            thumb.appendChild(layerTwo);
+
+
+            /* PHOTO TITLE */
 
             const title = document.createElement("h2");
 
             title.className = "photo-title";
 
-            title.textContent = photo.title;
+            title.textContent = photo.title || "";
 
 
-            // BUILD CARD
+            /* BUILD CARD */
 
-            card.appendChild(photoThumb);
+            card.appendChild(thumb);
 
             card.appendChild(title);
 
 
-            // NORMAL CLICK OPENS MODAL
+            /* NORMAL CLICK OPENS MODAL */
 
             card.addEventListener("click", function(event) {
 
                 event.preventDefault();
 
                 openPhoto(
-                    photo.title,
+                    photo.title || "",
                     photo.image,
-                    photo.location
+                    photo.location || ""
                 );
 
             });
@@ -464,6 +473,17 @@ document.addEventListener("DOMContentLoaded", async function() {
 
         gallery.textContent = "Unable to load photographs.";
 
+    }
+
+});
+
+
+/* IMAGE DRAG PROTECTION */
+
+document.addEventListener("dragstart", function(event) {
+
+    if (event.target.tagName === "IMG") {
+        event.preventDefault();
     }
 
 });
