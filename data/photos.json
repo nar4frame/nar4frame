@@ -1,0 +1,136 @@
+{
+  "landscape": [
+    {
+      "title": "Serenity Beyond the Shore",
+      "image": "images/1796211777046-serenity-beyond-the-shore.webp",
+      "location": ""
+    },
+    {
+      "title": "Where Mountains Meet Water",
+      "image": "images/1796214981807-where-mountains-meet-water.webp",
+      "location": "Lake Kawaguchi, Japan"
+    },
+    {
+      "title": "The Valley of Light",
+      "image": "images/1796215060160-the-valley-of-light.webp",
+      "location": "Lake Kawaguchi, Japan"
+    },
+    {
+      "title": "Silent Passage",
+      "image": "images/1796215119146-silent-passage.webp",
+      "location": "Lake Kawaguchi, Japan"
+    },
+    {
+      "title": "Across the Stillness",
+      "image": "images/1796215186337-across-the-stillness.webp",
+      "location": "Lake Kawaguchi, Japan"
+    },
+    {
+      "title": "Between Sky and Water",
+      "image": "images/1796215251750-between-sky-and-water.webp",
+      "location": "Lake Kawaguchi, Japan"
+    },
+    {
+      "title": "Beneath the Rays of Light",
+      "image": "images/1796215354883-beneath-the-rays-of-light.webp",
+      "location": "Mt. Fuji, Japan"
+    },
+    {
+      "title": "The Majesty of Fuji",
+      "image": "images/1796215412467-the-majesty-of-fuji.webp",
+      "location": "Mt. Fuji, Japan"
+    },
+    {
+      "title": "A Quiet View of Fuji",
+      "image": "images/1796215465754-a-quiet-view-of-fuji.webp",
+      "location": "Mt. Fuji, Japan"
+    },
+    {
+      "title": "Fuji in Soft Light",
+      "image": "images/1796215527236-fuji-in-soft-light.webp",
+      "location": "Mt. Fuji, Japan"
+    },
+    {
+      "title": "Clouds Over the Horizon",
+      "image": "images/1796215599715-clouds-over-the-horizon.webp",
+      "location": "Mt. Fuji, Japan"
+    },
+    {
+      "title": "Under a Moody Sky",
+      "image": "images/1796215661972-under-a-moody-sky.webp",
+      "location": "Mt. Fuji, Japan"
+    },
+    {
+      "title": "Hills in the Mist",
+      "image": "images/1796215849485-hills-in-the-mist.webp",
+      "location": "Rawa Pening, Central Java, Indonesia"
+    },
+    {
+      "title": "The Quiet Countryside",
+      "image": "images/1796215939491-the-quiet-countryside.webp",
+      "location": "Rawa Pening, Central Java, Indonesia"
+    },
+    {
+      "title": "Whispers of Golden Light",
+      "image": "images/1796216148493-whispers-of-golden-light.webp",
+      "location": "Mt. Merbabu, Central Java, Indonesia"
+    },
+    {
+      "title": "Heaven's Light",
+      "image": "images/1796216216757-heaven-s-light.webp",
+      "location": "Mt. Merbabu, Central Java, Indonesia"
+    },
+    {
+      "title": "test v4",
+      "image": "images/1797064658486-test-v4.webp",
+      "location": "Indonesia"
+    }
+  ],
+  "nature": [
+    {
+      "title": "Whispers of Spring",
+      "image": "images/1796216550040-whispers-of-spring.webp",
+      "location": "Arakurayama Sengen Park, Japan"
+    },
+    {
+      "title": "The Silence of Green",
+      "image": "images/1796216639159-the-silence-of-green.webp",
+      "location": "Rawa Pening, Central Java, Indonesia"
+    },
+    {
+      "title": "Solitude in the Fields",
+      "image": "images/1796216802283-solitude-in-the-fields.webp",
+      "location": "Rawa Pening, Central Java, Indonesia"
+    },
+    {
+      "title": "Whispers of Nature",
+      "image": "images/1796401010928-whispers-of-nature.webp",
+      "location": ""
+    },
+    {
+      "title": "W of N 01",
+      "image": "images/1796402128199-w-of-n-01.webp",
+      "location": "Indonesia"
+    },
+    {
+      "title": "W of N 02",
+      "image": "images/1796402466489-w-of-n-02.webp",
+      "location": "Indonesia"
+    },
+    {
+      "title": "W of N 03",
+      "image": "images/1796402566665-w-of-n-03.webp",
+      "location": "Indonesia"
+    },
+    {
+      "title": "W of N 04",
+      "image": "images/1796402611860-w-of-n-04.webp",
+      "location": "Indonesia"
+    },
+    {
+      "title": "W of N 05",
+      "image": "images/1796402738014-w-of-n-05.webp",
+      "location": "Indonesia"
+    }
+  ]
+}

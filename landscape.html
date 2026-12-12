@@ -1,0 +1,62 @@
+/* LOAD PHOTO DATA */
+
+document.addEventListener("DOMContentLoaded", async function() {
+
+    const gallery = document.getElementById("photoGallery");
+
+    try {
+
+        const response = await fetch("data/photos.json");
+
+        if (!response.ok) {
+            throw new Error("Failed to load photos.json");
+        }
+
+        const data = await response.json();
+        const photos = data.landscape || [];
+
+        photos.forEach(photo => {
+
+            const card = document.createElement("a");
+
+            const filename = photo.image.split("/").pop();
+            const photoId = filename.replace(/\.[^/.]+$/, "");
+
+            card.href = "artwork.html?id=" + encodeURIComponent(photoId);
+            card.className = "photo-card";
+
+            const thumb = document.createElement("div");
+            thumb.className = "photo-thumb";
+
+            const image = document.createElement("img");
+            image.src = photo.image;
+            image.alt = photo.title || "Landscape";
+            image.loading = "lazy";
+            image.draggable = false;
+
+            const protection = document.createElement("div");
+            protection.className = "image-protection";
+            protection.setAttribute("aria-hidden", "true");
+
+            const title = document.createElement("h2");
+            title.className = "photo-title";
+            title.textContent = photo.title || "";
+
+            thumb.appendChild(image);
+            thumb.appendChild(protection);
+
+            card.appendChild(thumb);
+            card.appendChild(title);
+
+            gallery.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error("Gallery error:", error);
+        gallery.textContent = "Unable to load photographs.";
+
+    }
+
+});
