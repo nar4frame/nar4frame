@@ -479,24 +479,25 @@ img {
 <script>
 // NAR4FRAME HOME PHOTO PROTECTION
 
+// Nonaktifkan menu klik kanan di seluruh halaman
 document.addEventListener("contextmenu", function(event) {
-    if (event.target.closest("img")) {
-        event.preventDefault();
-    }
+    event.preventDefault();
 });
 
+// Cegah foto ditarik
 document.addEventListener("dragstart", function(event) {
     if (event.target.closest("img")) {
         event.preventDefault();
     }
 });
 
+// Nonaktifkan drag pada semua foto
 document.addEventListener("DOMContentLoaded", function() {
     document.querySelectorAll("img").forEach(img => {
         img.draggable = false;
     });
 });
-</script>    
+</script>
 
 </body>
 </html>
