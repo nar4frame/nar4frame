@@ -1,376 +1,259 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Artwork | nar4frame</title>
-    <meta name="description" content="Fine Art Photography by nar4frame. Photography Without Limits.">
+<title>Artwork | nar4frame</title>
+<meta name="description" content="Fine Art Photography by nar4frame.">
 
-    <meta property="og:title" content="Artwork | nar4frame">
-    <meta property="og:description" content="Fine Art Photography by nar4frame">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="images/featured.jpg">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    <meta name="twitter:card" content="summary_large_image">
+body {
+    background: #080808;
+    color: #f7f6f2;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
 
-    <link rel="stylesheet" href="css/style.css">
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
-    <style>
-        /* =====================================
-           ARTWORK VIEWER - NAR4FRAME V4
-        ===================================== */
+/* HEADER */
 
-        body.artwork-page {
-            margin: 0 !important;
-            background: #111 !important;
-            color: #f7f6f2;
-        }
+header {
+    height: 70px;
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #292929;
+}
 
-        body.artwork-page main {
-            min-height: 0;
-            margin: 0;
-            padding: 0;
-        }
+.logo {
+    font-size: 22px;
+    font-weight: 600;
+}
 
-        /* HEADER */
-        body.artwork-page #header {
-            position: relative;
-            z-index: 10;
-        }
+header nav {
+    display: flex;
+    gap: 28px;
+    font-size: 13px;
+    color: #aaa;
+}
 
-        /* PHOTO VIEWER */
-        body.artwork-page #artwork-hero {
-            width: 100%;
-            height: calc(100vh - 80px);
-            height: calc(100svh - 80px);
-            min-height: 300px;
-            margin: 0 !important;
-            padding: 0 !important;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #111;
-            box-sizing: border-box;
-            overflow: hidden;
-        }
+header nav a:hover {
+    color: white;
+}
 
-        body.artwork-page #artwork-hero .artwork-image {
-            position: relative;
-            width: 100% !important;
-            height: 100% !important;
-            max-width: none !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            box-sizing: border-box;
-        }
+/* ARTWORK */
 
-        /* IMPORTANT: OVERRIDE OLD style.css IMAGE RULES */
-        body.artwork-page #artwork-hero .artwork-image img {
-            display: block;
-            width: 100% !important;
-            height: 100% !important;
-            max-width: 100% !important;
-            max-height: 100% !important;
-            aspect-ratio: auto !important;
-            object-fit: contain !important;
-            border-radius: 0 !important;
-            box-shadow: none !important;
-            pointer-events: none;
-            -webkit-user-drag: none;
-        }
+.artwork-container {
+    width: 100%;
+    padding: 20px 3% 0;
+}
 
-        .image-protection {
-            position: absolute;
-            inset: 0;
-            z-index: 5;
-            background: transparent;
-        }
+.artwork-viewer {
+    width: 100%;
+    height: calc(100vh - 180px);
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-        /* PHOTO INFORMATION */
-        body.artwork-page #artwork-info {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 12px 24px 18px !important;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            box-sizing: border-box;
-            background: #111;
-        }
+.artwork-viewer img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+}
 
-        body.artwork-page #artwork-info h1,
-        body.artwork-page #artwork-title {
-            margin: 0 0 4px !important;
-            padding: 0;
-            color: #f7f6f2 !important;
-            font-size: 16px !important;
-            font-weight: 400 !important;
-            line-height: 1.4;
-            letter-spacing: 0.2px;
-            text-align: left;
-        }
+/* INFORMATION */
 
-        body.artwork-page #artwork-info p {
-            margin: 3px 0;
-            color: #aaa !important;
-            font-size: 11px !important;
-            line-height: 1.5;
-        }
+.artwork-info {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 25px 10px;
+    text-align: center;
+}
 
-        .artwork-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: #aaa;
-            font-size: 10px;
-        }
+.artwork-info h1 {
+    font-size: 21px;
+    font-weight: 400;
+    margin-bottom: 9px;
+}
 
-        body.artwork-page #like-button {
-            padding: 7px 12px;
-            border: 1px solid #666;
-            background: transparent;
-            color: #aaa;
-            font-size: 10px;
-            cursor: pointer;
-        }
+.artwork-info p {
+    font-size: 12px;
+    color: #999;
+}
 
-        body.artwork-page #like-button:hover {
-            color: #fff;
-            border-color: #fff;
-        }
+/* NAVIGATION */
 
-        /* NAVIGATION */
-        body.artwork-page #artwork-navigation {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 16px 24px 30px !important;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-top: 1px solid #333;
-            box-sizing: border-box;
-        }
+.artwork-navigation {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 10px 35px;
+    border-top: 1px solid #292929;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-        body.artwork-page #artwork-navigation a,
-        body.artwork-page #artwork-navigation button {
-            padding: 0;
-            border: 0;
-            background: transparent;
-            color: #999;
-            font-size: 10px;
-            font-weight: 400;
-            letter-spacing: 1px;
-            text-decoration: none;
-            cursor: pointer;
-        }
+.artwork-navigation a {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #aaa;
+}
 
-        body.artwork-page #artwork-navigation a:hover,
-        body.artwork-page #artwork-navigation button:hover {
-            color: #fff;
-        }
+.artwork-navigation a:hover {
+    color: white;
+}
 
-        /* HIDDEN DATA REQUIRED BY artwork.js */
-        .hidden-artwork-data {
-            display: none !important;
-        }
+/* FOOTER */
 
-        body.artwork-page #related-works {
-            display: none !important;
-        }
+footer {
+    padding: 25px 5%;
+    border-top: 1px solid #292929;
+    display: flex;
+    justify-content: space-between;
+    color: #777;
+    font-size: 11px;
+}
 
-        /* FOOTER */
-        body.artwork-page #footer {
-            background: #111;
-            color: #aaa;
-        }
+/* LOADING / ERROR */
 
-        /* =====================================
-           MOBILE PORTRAIT
-        ===================================== */
+#status {
+    text-align: center;
+    color: #999;
+    padding: 50px 20px;
+    font-size: 13px;
+}
 
-        @media (max-width: 768px) {
+/* MOBILE */
 
-            body.artwork-page #artwork-hero {
-                height: calc(100svh - 60px);
-                min-height: 300px;
-                padding: 0 !important;
-            }
+@media (max-width: 600px) {
 
-            body.artwork-page #artwork-hero .artwork-image {
-                width: 100% !important;
-                height: 100% !important;
-            }
+    header {
+        height: 60px;
+        padding: 0 5%;
+    }
 
-            body.artwork-page #artwork-hero .artwork-image img {
-                width: 100% !important;
-                height: 100% !important;
-                object-fit: contain !important;
-            }
+    .logo {
+        font-size: 19px;
+    }
 
-            body.artwork-page #artwork-info {
-                padding: 8px 14px 14px !important;
-                align-items: flex-start;
-            }
+    header nav {
+        gap: 13px;
+        font-size: 11px;
+    }
 
-            body.artwork-page #artwork-info h1,
-            body.artwork-page #artwork-title {
-                font-size: 14px !important;
-            }
+    .artwork-container {
+        padding: 10px 0 0;
+    }
 
-            body.artwork-page #artwork-info p {
-                font-size: 10px !important;
-            }
+    .artwork-viewer {
+        height: calc(100svh - 190px);
+        min-height: 250px;
+        padding: 0 8px;
+    }
 
-            .artwork-actions {
-                gap: 8px;
-                font-size: 9px;
-                flex-wrap: wrap;
-                justify-content: flex-end;
-            }
+    .artwork-viewer img {
+        max-width: 100%;
+        max-height: 100%;
+    }
 
-            body.artwork-page #artwork-navigation {
-                padding: 14px !important;
-            }
+    .artwork-info {
+        padding: 20px 15px;
+    }
 
-            body.artwork-page #artwork-navigation a,
-            body.artwork-page #artwork-navigation button {
-                font-size: 9px;
-            }
-        }
+    .artwork-info h1 {
+        font-size: 17px;
+    }
 
-        /* =====================================
-           MOBILE LANDSCAPE
-        ===================================== */
+    .artwork-navigation {
+        padding: 18px 15px;
+    }
 
-        @media (orientation: landscape) and (max-height: 600px) {
-
-            body.artwork-page #artwork-hero {
-                height: 100svh;
-                min-height: 0;
-                padding: 0 !important;
-            }
-
-            body.artwork-page #artwork-hero .artwork-image {
-                width: 100% !important;
-                height: 100% !important;
-            }
-
-            body.artwork-page #artwork-hero .artwork-image img {
-                width: 100% !important;
-                height: 100% !important;
-                object-fit: contain !important;
-            }
-
-            body.artwork-page #artwork-info {
-                padding: 6px 14px !important;
-            }
-
-            body.artwork-page #artwork-navigation {
-                padding: 10px 14px !important;
-            }
-        }
-
-    </style>
+    footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+</style>
 </head>
 
-<body class="artwork-page">
+<body>
 
-    <div id="header"></div>
+<header>
+    <a href="index.html" class="logo">nar4frame</a>
 
-    <main>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="landscape.html">Landscape</a>
+        <a href="nature.html">Nature</a>
+        <a href="about.html">About</a>
+    </nav>
+</header>
 
-        <!-- IMMERSIVE PHOTO VIEWER -->
-        <section id="artwork-hero" class="immersive-viewer">
+<main>
 
-            <div class="artwork-image">
+    <div id="status">Loading photograph...</div>
 
-                <img
-                    id="artwork-image"
-                    src=""
-                    alt="nar4frame Fine Art Photography"
-                    draggable="false"
-                >
+    <div class="artwork-container" id="artwork" hidden>
 
-                <div class="image-protection"></div>
+        <div class="artwork-viewer">
+            <img id="artworkImage" src="" alt="">
+        </div>
 
-            </div>
+        <div class="artwork-info">
+            <h1 id="artworkTitle"></h1>
+            <p id="artworkLocation"></p>
+        </div>
 
-        </section>
+        <div class="artwork-navigation">
 
-        <!-- PHOTO INFORMATION -->
-        <section id="artwork-info" class="artwork-information">
-
-            <div class="artwork-details">
-
-                <h1 id="artwork-title"></h1>
-
-                <p id="artwork-category"></p>
-
-                <p id="artwork-location"></p>
-
-                <div class="hidden-artwork-data">
-                    <span id="artwork-published"></span>
-                </div>
-
-            </div>
-
-            <div class="artwork-actions">
-
-                <span>
-                    Views: <span id="artwork-views">0</span>
-                </span>
-
-                <button id="like-button" type="button">
-                    Like
-                </button>
-
-                <span id="artwork-likes">0</span>
-
-            </div>
-
-        </section>
-
-        <!-- REQUIRED BY artwork.js -->
-        <section id="artist-story" class="hidden-artwork-data">
-            <p id="artwork-story"></p>
-        </section>
-
-        <!-- PHOTO NAVIGATION -->
-        <nav id="artwork-navigation" class="artwork-navigation">
-
-            <button id="previous-artwork" type="button">
+            <a id="previousPhoto" href="#" hidden>
                 ← PREVIOUS
-            </button>
+            </a>
 
-            <a href="landscape.html">
+            <a id="backCollection" href="landscape.html">
                 BACK TO COLLECTION
             </a>
 
-            <button id="next-artwork" type="button">
+            <a id="nextPhoto" href="#" hidden>
                 NEXT →
-            </button>
+            </a>
 
-        </nav>
+        </div>
 
-        <!-- REQUIRED CONTAINER -->
-        <section id="related-works">
-            <div id="related-gallery"></div>
-        </section>
+    </div>
 
-    </main>
+</main>
 
-    <div id="footer"></div>
+<footer>
+    <span>© 2026 Ivan Setiawan · nar4frame</span>
+    <a href="https://www.instagram.com/nar4frame/"
+       target="_blank"
+       rel="noopener">
+       Instagram @nar4frame
+    </a>
+</footer>
 
-    <script src="js/components.js"></script>
-    <script src="js/script.js"></script>
-    <script src="js/artwork.js"></script>
+<script src="js/artwork.js"></script>
 
 </body>
 </html>
