@@ -1,216 +1,323 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <title>Artwork | nar4frame</title>
+    <meta name="description" content="Explore fine art photography by nar4frame. Photography Without Limits.">
 
-    <title>Whispers of Sakura | nar4frame</title>
-
-    <meta name="description"
-          content="Fine Art Photography by nar4frame">
-
-    <link rel="canonical" href="">
-
-    <meta property="og:type" content="article">
-
-    <meta property="og:title" content="">
-    <meta property="og:description" content="">
-    <meta property="og:image" content="">
-    <meta property="og:url" content="">
+    <meta property="og:title" content="Artwork | nar4frame">
+    <meta property="og:description" content="Fine Art Photography by nar4frame">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="images/featured.jpg">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="">
-    <meta name="twitter:description" content="">
-    <meta name="twitter:image" content="">
 
-    <link rel="preconnect"
-          href="https://fonts.googleapis.com">
-
-    <link rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet">
-
-    <link rel="stylesheet"
-          href="css/style.css">
-
-    <!-- ARTWORK IMAGE PROTECTION -->
+    <link rel="stylesheet" href="css/style.css">
 
     <style>
+        /* BASE */
+        body.artwork-page {
+            margin: 0;
+            background: #111;
+            color: #f7f6f2;
+        }
 
-    .artwork-image {
-        position: relative;
-    }
+        .artwork-page main {
+            min-height: 100vh;
+        }
 
-    .artwork-image img {
-        pointer-events: none;
-        -webkit-user-drag: none;
-        -webkit-touch-callout: none;
-        user-select: none;
-        -webkit-user-select: none;
-    }
+        /* VIEWER */
+        .immersive-viewer {
+            width: 100%;
+            min-height: calc(100vh - 80px);
+            min-height: calc(100svh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            box-sizing: border-box;
+            background: #111;
+        }
 
-    .artwork-image .image-protection {
-        position: absolute;
-        inset: 0;
-        z-index: 5;
-        background: rgba(255, 255, 255, 0);
-    }
+        .artwork-image {
+            position: relative;
+            width: 100%;
+            max-width: 1440px;
+            aspect-ratio: 16 / 9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
 
+        .artwork-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            pointer-events: none;
+            -webkit-user-drag: none;
+        }
+
+        .image-protection {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            background: transparent;
+        }
+
+        /* INFORMATION */
+        .artwork-information {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 18px 32px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-sizing: border-box;
+            color: #f7f6f2;
+        }
+
+        .artwork-details h1 {
+            margin: 0 0 6px;
+            font-size: 22px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .artwork-details p {
+            margin: 4px 0;
+            font-size: 12px;
+            color: #aaa;
+            letter-spacing: 0.5px;
+        }
+
+        .artwork-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        #like-button {
+            border: 1px solid #666;
+            background: transparent;
+            color: #f7f6f2;
+            padding: 8px 14px;
+            cursor: pointer;
+        }
+
+        #like-button:hover {
+            border-color: #f7f6f2;
+        }
+
+        /* NAVIGATION */
+        .artwork-navigation {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 18px 32px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #333;
+            box-sizing: border-box;
+        }
+
+        .artwork-navigation a,
+        .artwork-navigation button {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .artwork-navigation a:hover,
+        .artwork-navigation button:hover {
+            color: #fff;
+        }
+
+        /* KEEP REQUIRED ELEMENTS FOR artwork.js */
+        .hidden-artwork-data {
+            display: none !important;
+        }
+
+        #related-works {
+            display: none;
+        }
+
+        /* FOOTER */
+        body.artwork-page #footer {
+            background: #111;
+            color: #aaa;
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            .immersive-viewer {
+                min-height: calc(100svh - 60px);
+                padding: 12px;
+            }
+
+            .artwork-image {
+                aspect-ratio: auto;
+                height: calc(100svh - 100px);
+                max-height: 760px;
+            }
+
+            .artwork-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+            }
+
+            .artwork-information {
+                padding: 12px 18px 22px;
+                align-items: flex-start;
+            }
+
+            .artwork-details h1 {
+                font-size: 17px;
+            }
+
+            .artwork-actions {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+
+            .artwork-navigation {
+                padding: 16px 18px 28px;
+            }
+        }
+
+        /* PHONE LANDSCAPE */
+        @media (orientation: landscape) and (max-height: 600px) {
+            .immersive-viewer {
+                height: 100svh;
+                min-height: 100svh;
+                padding: 8px;
+            }
+
+            .artwork-image {
+                width: 100%;
+                height: calc(100svh - 16px);
+                max-width: none;
+                aspect-ratio: auto;
+            }
+
+            .artwork-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+            }
+
+            .artwork-information,
+            .artwork-navigation {
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+        }
     </style>
-
 </head>
 
-<body>
+<body class="artwork-page">
 
-<div id="header"></div>
+    <div id="header"></div>
 
-<main>
+    <main>
 
-<!-- ===================================================
-     ARTWORK HERO
-=================================================== -->
-
-<section id="artwork-hero">
-
-    <div class="container">
+        <!-- IMMERSIVE PHOTO VIEWER -->
+        <section id="artwork-hero" class="immersive-viewer">
 
             <div class="artwork-image">
 
-                <img id="artwork-image"
-                 src=""
-                 alt=""
-                 draggable="false">
+                <img
+                    id="artwork-image"
+                    src=""
+                    alt="nar4frame Fine Art Photography"
+                    draggable="false"
+                >
 
-            <div class="image-protection"></div>
+                <div class="image-protection"></div>
 
-        </div>
+            </div>
 
-    </div>
+        </section>
 
-</section>
+        <!-- PHOTO INFORMATION -->
+        <section id="artwork-info" class="artwork-information">
 
-<!-- =======================================================
-     ARTWORK INFORMATION
-======================================================== -->
+            <div class="artwork-details">
 
-<section id="artwork-info">
+                <h1 id="artwork-title"></h1>
 
-    <div class="container">
+                <p id="artwork-category"></p>
 
-        <h1 id="artwork-title"></h1>
+                <p id="artwork-location"></p>
 
-        <p class="artwork-meta">
+                <div class="hidden-artwork-data">
+                    <span id="artwork-published"></span>
+                </div>
 
-            <span id="artwork-category"></span>
+            </div>
 
-            <span class="meta-dot">•</span>
+            <div class="artwork-actions">
 
-            <span id="artwork-views">0 Views</span>
+                <span>
+                    Views: <span id="artwork-views">0</span>
+                </span>
 
-            <span class="meta-dot">•</span>
+                <button id="like-button" type="button">
+                    Like
+                </button>
 
-            <button id="like-button" class="like-button">
-                ❤️ Like
+                <span id="artwork-likes">0</span>
+
+            </div>
+
+        </section>
+
+        <!-- REQUIRED BY artwork.js -->
+        <section id="artist-story" class="hidden-artwork-data">
+            <p id="artwork-story"></p>
+        </section>
+
+        <!-- PHOTO NAVIGATION -->
+        <nav id="artwork-navigation" class="artwork-navigation">
+
+            <button id="previous-artwork" type="button">
+                ← PREVIOUS
             </button>
 
-            <span id="artwork-likes">0 Likes</span>
+            <a href="landscape.html">
+                BACK TO COLLECTION
+            </a>
 
-            <span class="meta-dot">•</span>
+            <button id="next-artwork" type="button">
+                NEXT →
+            </button>
 
-            <span id="artwork-location"></span>
+        </nav>
 
-            <span class="meta-dot">•</span>
+        <!-- REQUIRED CONTAINER -->
+        <section id="related-works">
+            <div id="related-gallery"></div>
+        </section>
 
-            <span id="artwork-published"></span>
+    </main>
 
-        </p>
+    <div id="footer"></div>
 
-    </div>
-
-</section>
-
-<!-- ===================================================
-     ARTIST NOTE
-=================================================== -->
-
-<section id="artist-story">
-
-    <div class="container">
-
-        <h2>
-            Behind the Frame
-        </h2>
-
-        <p id="artwork-story"></p>
-
-    </div>
-
-</section>
-
-<!-- ===================================================
-     ARTWORK NAVIGATION
-=================================================== -->
-
-<section id="artwork-navigation">
-
-    <div class="container">
-
-        <div class="art-nav">
-
-            <a id="previous-artwork" href="#">← Previous</a>
-
-            <a id="gallery-artwork"
-               href="gallery.html">Gallery</a>
-
-            <a id="next-artwork" href="#">Next →</a>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- ===================================================
-     RELATED WORKS
-=================================================== -->
-
-<section id="related-works">
-
-    <div class="container">
-
-        <div class="section-heading">
-
-            <span>Related Works</span>
-
-            <h2>You May Also Like</h2>
-
-        </div>
-
-        <div class="gallery-grid"
-             id="related-gallery">
-
-        </div>
-
-    </div>
-
-</section>
-
-</main>
-
-<div id="footer"></div>
-
-<script src="js/artworks.js"></script>
-<script src="js/components.js"></script>
-<script src="js/script.js"></script>
-<script src="js/artwork.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/artwork.js"></script>
 
 </body>
-
 </html>
