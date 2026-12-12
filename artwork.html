@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,17 +9,19 @@
 <meta name="description" content="Fine Art Photography by nar4frame.">
 
 <style>
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body {
+html, body {
+    width: 100%;
+    min-height: 100%;
     background: #080808;
     color: #f7f6f2;
     font-family: Arial, Helvetica, sans-serif;
-    min-height: 100vh;
 }
 
 a {
@@ -29,8 +32,8 @@ a {
 /* HEADER */
 
 header {
-    height: 70px;
-    padding: 0 5%;
+    height: 60px;
+    padding: 0 4%;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -38,14 +41,14 @@ header {
 }
 
 .logo {
-    font-size: 22px;
+    font-size: 21px;
     font-weight: 600;
 }
 
 header nav {
     display: flex;
     gap: 28px;
-    font-size: 13px;
+    font-size: 12px;
     color: #aaa;
 }
 
@@ -53,29 +56,37 @@ header nav a:hover {
     color: white;
 }
 
-/* ARTWORK */
+/* MAIN ARTWORK */
 
 .artwork-container {
     width: 100%;
-    padding: 20px 3% 0;
 }
 
 .artwork-viewer {
     width: 100%;
-    height: calc(100vh - 180px);
-    min-height: 350px;
+    height: calc(100svh - 165px);
+    min-height: 400px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
+    overflow: hidden;
+    background: #080808;
 }
 
 .artwork-viewer img {
     display: block;
+
+    width: 100%;
+    height: 100%;
+
     max-width: 100%;
     max-height: 100%;
-    width: auto;
-    height: auto;
+
     object-fit: contain;
+    object-position: center;
+
     user-select: none;
     -webkit-user-drag: none;
 }
@@ -83,63 +94,68 @@ header nav a:hover {
 /* INFORMATION */
 
 .artwork-info {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 25px 10px;
+    min-height: 65px;
+    padding: 12px 20px;
+
     text-align: center;
 }
 
 .artwork-info h1 {
-    font-size: 21px;
+    font-size: 18px;
     font-weight: 400;
-    margin-bottom: 9px;
+    margin-bottom: 7px;
 }
 
 .artwork-info p {
-    font-size: 12px;
+    font-size: 11px;
     color: #999;
 }
 
 /* NAVIGATION */
 
 .artwork-navigation {
+    min-height: 40px;
     max-width: 1100px;
-    margin: 0 auto;
-    padding: 20px 10px 35px;
-    border-top: 1px solid #292929;
+    margin: auto;
+    padding: 10px 20px;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
+
+    border-top: 1px solid #292929;
 }
 
 .artwork-navigation a {
-    font-size: 11px;
+    font-size: 10px;
     letter-spacing: 1px;
-    color: #aaa;
+    color: #999;
 }
 
 .artwork-navigation a:hover {
     color: white;
 }
 
+/* STATUS */
+
+#status {
+    padding: 50px 20px;
+    text-align: center;
+    color: #aaa;
+    font-size: 13px;
+}
+
 /* FOOTER */
 
 footer {
-    padding: 25px 5%;
+    padding: 15px 4%;
     border-top: 1px solid #292929;
+
     display: flex;
     justify-content: space-between;
+
     color: #777;
-    font-size: 11px;
-}
-
-/* LOADING / ERROR */
-
-#status {
-    text-align: center;
-    color: #999;
-    padding: 50px 20px;
-    font-size: 13px;
+    font-size: 10px;
 }
 
 /* MOBILE */
@@ -147,59 +163,82 @@ footer {
 @media (max-width: 600px) {
 
     header {
-        height: 60px;
-        padding: 0 5%;
+        height: 55px;
+        padding: 0 4%;
     }
 
     .logo {
-        font-size: 19px;
+        font-size: 18px;
     }
 
     header nav {
         gap: 13px;
-        font-size: 11px;
-    }
-
-    .artwork-container {
-        padding: 10px 0 0;
+        font-size: 10px;
     }
 
     .artwork-viewer {
-        height: calc(100svh - 190px);
-        min-height: 250px;
-        padding: 0 8px;
+        height: calc(100svh - 155px);
+        min-height: 300px;
     }
 
     .artwork-viewer img {
-        max-width: 100%;
-        max-height: 100%;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
     }
 
     .artwork-info {
-        padding: 20px 15px;
+        padding: 10px;
     }
 
     .artwork-info h1 {
-        font-size: 17px;
+        font-size: 15px;
     }
 
     .artwork-navigation {
-        padding: 18px 15px;
+        padding: 12px;
+    }
+
+    .artwork-navigation a {
+        font-size: 9px;
     }
 
     footer {
         flex-direction: column;
-        gap: 10px;
+        gap: 8px;
         text-align: center;
     }
 }
+
+/* MOBILE LANDSCAPE */
+
+@media (orientation: landscape) and (max-height: 600px) {
+
+    .artwork-viewer {
+        height: calc(100svh - 100px);
+        min-height: 0;
+    }
+
+    .artwork-info {
+        display: none;
+    }
+
+    .artwork-navigation {
+        min-height: 40px;
+    }
+
+}
+
 </style>
 </head>
 
 <body>
 
 <header>
-    <a href="index.html" class="logo">nar4frame</a>
+
+    <a href="index.html" class="logo">
+        nar4frame
+    </a>
 
     <nav>
         <a href="index.html">Home</a>
@@ -207,21 +246,34 @@ footer {
         <a href="nature.html">Nature</a>
         <a href="about.html">About</a>
     </nav>
+
 </header>
 
 <main>
 
-    <div id="status">Loading photograph...</div>
+    <div id="status">
+        Loading photograph...
+    </div>
 
     <div class="artwork-container" id="artwork" hidden>
 
         <div class="artwork-viewer">
-            <img id="artworkImage" src="" alt="">
+
+            <img
+                id="artworkImage"
+                src=""
+                alt=""
+                draggable="false"
+            >
+
         </div>
 
         <div class="artwork-info">
+
             <h1 id="artworkTitle"></h1>
+
             <p id="artworkLocation"></p>
+
         </div>
 
         <div class="artwork-navigation">
@@ -245,12 +297,17 @@ footer {
 </main>
 
 <footer>
+
     <span>© 2026 Ivan Setiawan · nar4frame</span>
-    <a href="https://www.instagram.com/nar4frame/"
-       target="_blank"
-       rel="noopener">
-       Instagram @nar4frame
+
+    <a
+        href="https://www.instagram.com/nar4frame/"
+        target="_blank"
+        rel="noopener"
+    >
+        Instagram @nar4frame
     </a>
+
 </footer>
 
 <script src="js/artwork.js"></script>
