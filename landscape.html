@@ -79,21 +79,7 @@
       gap: 42px 24px;
     }
 
-    .photo-card {
-      position: relative;
-    }
-
-    .image-protection {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      aspect-ratio: 3 / 2;
-      z-index: 2;
-      background: transparent;
-      pointer-events: auto;
-      touch-action: manipulation;
-    }
+   
 
     .photo-card img {
       width: 100%;
@@ -307,8 +293,7 @@ document.addEventListener("DOMContentLoaded", async function() {
     const photos = data.landscape || [];
 
     photos.forEach(photo => {
-      const card = document.createElement("a");
-      card.href = "artwork.html";
+      const card = document.createElement("article");
       card.className = "photo-card";
 
       const image = document.createElement("img");
@@ -321,11 +306,10 @@ document.addEventListener("DOMContentLoaded", async function() {
       title.className = "photo-title";
       title.textContent = photo.title;
 
-      const protection = document.createElement("div");
-      protection.className = "image-protection";
+     
 
       card.appendChild(image);
-      card.appendChild(protection);
+      
       card.appendChild(title);
 
       gallery.appendChild(card);
